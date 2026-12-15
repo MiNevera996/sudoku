@@ -1,0 +1,9 @@
+{
+  "appId": "com.minevera.sudoku",
+  "appName": "Sudoku",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0b0f17" },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover" }
+  }
+}
