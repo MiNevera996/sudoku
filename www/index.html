@@ -65,7 +65,7 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
 </style>
 <section id="home">
   <div class="band">
-    <div class="hbar"><button class="thm" data-act="theme" aria-label="Cambiar modo claro u oscuro"></button></div>
+    <div class="hbar"><button class="thm" data-act="settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div>
     <div class="hero">
       <div>
         <h1>Sudoku</h1>
@@ -102,6 +102,7 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
 .cell.hint{color:var(--ok)}
 .cell.peer{background:var(--peer)}
 .cell.same{background:var(--same)}
+.cell.dup{color:var(--bad);background:var(--badbg)}
 .cell.sel{background:var(--sel);color:#0b0f17}
 .cell.bad{color:var(--bad);background:var(--badbg)}
 .cell.bad.sel{background:#ffb3b3;color:#8a0e10}
@@ -132,9 +133,10 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
   <div class="top">
     <button class="ib" data-act="home" aria-label="Volver al inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="ttl"><b id="gLvl">Fácil</b><span id="gNum">Sudoku nº 1</span></div>
+    <button class="ib" data-act="settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
     <button class="ib" data-act="pause" aria-label="Pausa"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
   </div>
-  <div class="info"><span>Errores <b id="gErr">0</b></span><span>Tiempo <b id="gTime">0:00</b></span></div>
+  <div class="info"><span id="gErrBox">Errores <b id="gErr">0</b></span><span id="gTimeBox">Tiempo <b id="gTime">0:00</b></span></div>
   <div id="board" class="board"></div>
   <div class="tools">
     <button class="tl" data-act="undo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>Deshacer</button>
@@ -215,6 +217,34 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
     <button class="btn alt" data-act="tsol">Solución</button>
     <button class="btn" data-act="tnew">Otro ejemplo</button>
   </div>
+</section>
+
+<style>
+.sets h3{font:600 13px Inter,sans-serif;color:var(--mut);margin:22px 6px 8px;letter-spacing:0}
+.grp{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;overflow:hidden}
+.opt{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;text-align:left;padding:13px 16px;min-height:56px}
+.opt+.opt{border-top:1px solid var(--thin)}
+.opt span{flex:1}
+.opt b{display:block;font-weight:600}
+.opt small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
+.sw{flex:none;width:48px;height:28px;border-radius:14px;background:var(--thin);position:relative;transition:background .15s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .15s}
+.opt[aria-checked=true] .sw{background:var(--brand)}
+.opt[aria-checked=true] .sw::after{transform:translateX(20px)}
+.opt:disabled{opacity:.45;cursor:default}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px}
+.seg button{border:0;border-radius:10px;min-height:44px;background:none;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--brand);color:var(--onb)}
+.danger{display:block;width:100%;border:0;background:none;color:var(--bad);font-weight:600;min-height:52px;text-align:left;padding:0 16px}
+.btn.red{background:var(--bad);color:#fff}
+</style>
+<section id="settings" class="scr" hidden>
+  <div class="top">
+    <button class="ib" data-act="setback" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="ttl"><b>Ajustes</b><span>Se guardan solos</span></div>
+    <span style="width:44px"></span>
+  </div>
+  <div class="sets" id="sets"></div>
 </section>
 
 <style>
@@ -480,6 +510,8 @@ const $=s=>document.querySelector(s);
 let S={prog:{},best:{},seen:[],cur:null,solved:0,learn:{},theme:null};
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==='object')S=Object.assign(S,j)}catch(e){}
 if(!S.learn)S.learn={};
+const CFG_DEF={check:true,limit:false,autonotes:true,hide:true,timer:true,area:true,same:true,dup:true,vib:true};
+S.cfg=Object.assign({},CFG_DEF,S.cfg||{});
 const seen=new Set(S.seen);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const hash=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
@@ -490,12 +522,9 @@ const unlocked=i=>i===0||(S.prog[LV[i-1].k]||0)>=NEED;
 const rand=n=>Math.random()*n|0;
 
 /* ---------- Tema ---------- */
-const SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-const MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
 const isDark=()=>getComputedStyle(document.body).backgroundColor!=='rgb(255, 255, 255)';
 function applyTheme(){const r=document.documentElement;r.classList.toggle('m-light',S.theme==='light');r.classList.toggle('m-dark',S.theme==='dark');
-  document.querySelectorAll('.thm').forEach(b=>b.innerHTML=isDark()?SUN:MOON);if(typeof bars==='function')bars()}
-function toggleTheme(){S.theme=isDark()?'light':'dark';save();applyTheme()}
+  if(typeof bars==='function')bars()}
 /* App Android (Capacitor): barra de estado y botón atrás */
 const CAP=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?window.capacitorExports:null;
 function bars(){$('#sbar').classList.toggle('band',view==='home');if(CAP&&CAP.SystemBars){try{CAP.SystemBars.setStyle({style:isDark()||view==='home'?'DARK':'LIGHT'}).catch(()=>{})}catch(e){}}}
@@ -552,25 +581,27 @@ const padBtns=[...$('#pad').children];
 
 /* ---------- Partida ---------- */
 function render(){
-  const c=S.cur;if(!c)return;
+  const c=S.cur,K=S.cfg;if(!c)return;
   const sv=sel>=0?c.val[sel]:0,peer=new Set(sel>=0?PEERS[sel]:[]);
   for(let i=0;i<81;i++){
     const el=cells[i],v=c.val[i];let cls='cell';
-    if(c.puz[i])cls+=' giv';else if(c.fix[i])cls+=' hint';else if(v)cls+=v===c.sol[i]?' usr':' bad';
-    if(i===sel)cls+=' sel';else if(sv&&v===sv)cls+=' same';else if(peer.has(i))cls+=' peer';
+    if(c.puz[i])cls+=' giv';else if(c.fix[i])cls+=' hint';else if(v)cls+=K.check&&v!==c.sol[i]?' bad':' usr';
+    if(K.dup&&v&&PEERS[i].some(p=>c.val[p]===v))cls+=' dup';
+    if(i===sel)cls+=' sel';else if(K.same&&sv&&v===sv)cls+=' same';else if(K.area&&peer.has(i))cls+=' peer';
     el.className=cls;
     el.innerHTML=v?v:(c.notes[i]?'<span class="nt">'+[1,2,3,4,5,6,7,8,9].map(d=>'<i>'+(c.notes[i]&(1<<d)?d:'')+'</i>').join('')+'</span>':'');
   }
-  const cnt=Array(10).fill(0);for(let i=0;i<81;i++)if(c.val[i]&&c.val[i]===c.sol[i])cnt[c.val[i]]++;
-  padBtns.forEach((b,k)=>{const left=9-cnt[k+1];b.disabled=left<=0;b.lastChild.textContent=left});
+  const cnt=Array(10).fill(0);for(let i=0;i<81;i++)if(c.val[i]&&(!K.check||c.val[i]===c.sol[i]))cnt[c.val[i]]++;
+  padBtns.forEach((b,k)=>{const left=Math.max(0,9-cnt[k+1]);b.disabled=K.hide&&left<=0;b.lastChild.textContent=left});
   $('#pad').classList.toggle('notes',notesMode);
   $('#tNotes').classList.toggle('on',notesMode);$('#nState').textContent=notesMode?'SÍ':'NO';
   $('#hLeft').textContent=c.hints;
   $('#gLvl').textContent=LVN(c.lvl);$('#gNum').textContent='Sudoku nº '+c.n;
-  $('#gErr').textContent=c.err;$('#gTime').textContent=fmt(c.time);
+  $('#gErr').textContent=K.check&&K.limit&&!c.nolimit?c.err+'/3':c.err;$('#gTime').textContent=fmt(c.time);
+  $('#gErrBox').style.visibility=K.check?'':'hidden';$('#gTimeBox').style.visibility=K.timer?'':'hidden';
 }
-function show(v){view=v;for(const s of['home','game','learn','lesson'])$('#'+s).hidden=v!==s;window.scrollTo(0,0);bars();
-  if(v==='home')renderHome();else if(v==='game')render();else if(v==='learn')renderLearn()}
+function show(v){view=v;for(const s of['home','game','learn','lesson','settings'])$('#'+s).hidden=v!==s;window.scrollTo(0,0);bars();
+  if(v==='home')renderHome();else if(v==='game')render();else if(v==='learn')renderLearn();else if(v==='settings')renderSettings()}
 const solvedAll=c=>c.val.every((v,k)=>v===c.sol[k]);
 
 async function start(lvl){
@@ -586,13 +617,16 @@ function input(d){
   if(notesMode){if(c.val[i])return;c.hist.push({i,v:0,n:c.notes[i],pn:[]});c.notes[i]^=1<<d}
   else{
     if(c.val[i]===d)return;
-    const h={i,v:c.val[i],n:c.notes[i],pn:[]};c.val[i]=d;c.notes[i]=0;
-    if(d!==c.sol[i]){c.err++;buzz(cells[i])}
-    else for(const p of PEERS[i])if(c.notes[p]&(1<<d)){h.pn.push([p,c.notes[p]]);c.notes[p]&=~(1<<d)}
+    const h={i,v:c.val[i],n:c.notes[i],pn:[]},K=S.cfg;c.val[i]=d;c.notes[i]=0;
+    if(K.check&&d!==c.sol[i]){c.err++;buzz(cells[i])}
+    else if(K.autonotes)for(const p of PEERS[i])if(c.notes[p]&(1<<d)){h.pn.push([p,c.notes[p]]);c.notes[p]&=~(1<<d)}
     c.hist.push(h)
   }
   if(c.hist.length>300)c.hist.shift();
-  save();render();if(solvedAll(c))win()
+  save();render();
+  if(solvedAll(c))win();
+  else if(S.cfg.check&&S.cfg.limit&&!c.nolimit&&c.err>=3)lose();
+  else if(!S.cfg.check&&!notesMode&&c.val.every(v=>v))toast('El tablero está lleno, pero hay algún error')
 }
 function erase(){
   const c=S.cur;if(!c||c.won||sel<0)return;const i=sel;
@@ -617,7 +651,7 @@ function hint(){
   for(const p of PEERS[i])c.notes[p]&=~(1<<c.sol[i]);
   c.hist=[];sel=i;save();render();if(solvedAll(c))win()
 }
-function buzz(el){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function buzz(el){if(S.cfg.vib)try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 
 function win(){
   const c=S.cur;c.won=true;
@@ -633,6 +667,42 @@ function win(){
     <div class="kv"><div><b>${fmt(c.time)}</b><span>tiempo</span></div><div><b>${c.err}</b><span>errores</span></div><div><b>${3-c.hints}</b><span>pistas</span></div></div>
     ${prog}<div class="btns">${next&&p===NEED?`<button class="btn" data-act="go" data-l="${next.k}">Probar ${next.n}</button><button class="btn alt" data-act="next">Otro de ${LVN(c.lvl)}</button>`:`<button class="btn" data-act="next">Siguiente sudoku</button>`}<button class="btn alt" data-act="home">Inicio</button></div>`),reduce?0:1300);
 }
+
+function lose(){
+  const c=S.cur;paused=true;save();
+  modal(`<h3>Tres errores</h3><p>Se acabó este sudoku. Puedes seguir sin límite, pero ya sabes que no vale tanto.</p><div class="btns"><button class="btn" data-act="next">Empezar otro de ${LVN(c.lvl)}</button><button class="btn alt" data-act="cont">Seguir sin límite</button><button class="btn alt" data-act="home">Inicio</button></div>`)
+}
+
+/* ---------- Ajustes ---------- */
+const OPTS=[
+  {g:'Partida'},
+  {k:'check',n:'Comprobar errores',d:'Marca en rojo al momento los números que no son de la solución y los cuenta como error.'},
+  {k:'limit',n:'Límite de 3 errores',d:'Al tercer error se acaba la partida. Necesita «Comprobar errores».',need:'check'},
+  {k:'autonotes',n:'Borrar notas automáticamente',d:'Al poner un número, se quita de las notas de su fila, columna y caja.'},
+  {k:'hide',n:'Ocultar números completados',d:'Cuando un número ya está 9 veces, desaparece del teclado.'},
+  {k:'timer',n:'Mostrar cronómetro',d:'Aunque no se vea, el tiempo se sigue contando para tus récords.'},
+  {g:'Resaltado'},
+  {k:'area',n:'Resaltar fila, columna y caja',d:'Sombrea la zona de la casilla seleccionada.'},
+  {k:'same',n:'Resaltar números iguales',d:'Marca todas las casillas que tienen el mismo número que la seleccionada.'},
+  {k:'dup',n:'Resaltar repetidos',d:'Pone en rojo dos números iguales en la misma fila, columna o caja.'},
+  {g:'General'},
+  {k:'vib',n:'Vibración',d:'Vibra al cometer un error.'}
+];
+let setFrom='home';
+function renderSettings(){
+  const K=S.cfg;let h='',open=false;
+  for(const o of OPTS){
+    if(o.g){if(open)h+='</div>';h+=`<h3>${o.g}</h3><div class="grp">`;open=true;continue}
+    const off=o.need&&!K[o.need];
+    h+=`<button class="opt" role="switch" aria-checked="${!!K[o.k]&&!off}" data-act="opt" data-k="${o.k}" ${off?'disabled':''}><span><b>${o.n}</b><small>${o.d}</small></span><i class="sw"></i></button>`;
+  }
+  h+='</div>';
+  const t=S.theme||'auto';
+  h+=`<h3>Tema</h3><div class="grp"><div class="seg">${[['auto','Automático'],['light','Claro'],['dark','Oscuro']].map(([k,n])=>`<button data-act="setTheme" data-t="${k}" class="${t===k?'on':''}" aria-pressed="${t===k}">${n}</button>`).join('')}</div></div>`;
+  h+=`<h3>Datos</h3><div class="grp"><button class="danger" data-act="reset">Borrar todo el progreso</button></div>`;
+  $('#sets').innerHTML=h;
+}
+function leaveSettings(){const to=setFrom||'home';if(to==='game'){paused=false;$('#game').classList.remove('paused')}show(to)}
 
 /* ---------- Tutorial ---------- */
 let T={k:null,ex:null,step:-1,done:false,busy:false};
@@ -723,9 +793,16 @@ document.addEventListener('click',e=>{
     case'undo':undo();break;
     case'hint':hint();break;
     case'notes':notesMode=!notesMode;render();break;
-    case'theme':toggleTheme();break;
+    case'settings':setFrom=view==='settings'?setFrom:view;close();if(view==='game')paused=true;show('settings');break;
+    case'setback':leaveSettings();break;
+    case'opt':S.cfg[b.dataset.k]=!S.cfg[b.dataset.k];save();renderSettings();break;
+    case'setTheme':S.theme=b.dataset.t==='auto'?null:b.dataset.t;save();applyTheme();renderSettings();break;
+    case'reset':modal(`<h3>¿Borrar todo?</h3><p>Se borran los niveles desbloqueados, los récords, la partida a medias y los ejercicios del tutorial. Los ajustes se quedan, y los sudokus que ya has jugado siguen sin repetirse.</p><div class="btns"><button class="btn red" data-act="resetok">Sí, borrar el progreso</button><button class="btn alt" data-act="x">Cancelar</button></div>`);break;
+    case'resetok':S.prog={};S.best={};S.cur=null;S.solved=0;S.learn={};save();close();toast('Progreso borrado');break;
+    case'x':close();break;
+    case'cont':close();if(c)c.nolimit=true;paused=false;save();render();break;
     case'pause':if(!c||c.won)break;paused=true;save();$('#game').classList.add('paused');
-      modal(`<h3>Pausa</h3><p>${LVN(c.lvl)} nº ${c.n} · ${fmt(c.time)}</p><div class="btns"><button class="btn" data-act="unpause">Seguir</button><button class="btn alt" data-act="theme">Cambiar a modo ${isDark()?'claro':'oscuro'}</button><button class="btn alt" data-act="home">Inicio</button></div>`);break;
+      modal(`<h3>Pausa</h3><p>${LVN(c.lvl)} nº ${c.n} · ${fmt(c.time)}</p><div class="btns"><button class="btn" data-act="unpause">Seguir</button><button class="btn alt" data-act="settings">Ajustes</button><button class="btn alt" data-act="home">Inicio</button></div>`);break;
     case'unpause':close();paused=false;$('#game').classList.remove('paused');break;
     case'learn':close();T.k=null;show('learn');break;
     case'lesson':openLesson(b.dataset.k);break;
@@ -733,7 +810,6 @@ document.addEventListener('click',e=>{
     case'tsol':if(T.ex){T.step=T.ex.steps.length-1;T.done=true;$('#tmsg').textContent='';renderT()}break;
     case'tnew':loadEx();break;
   }
-  if(b.dataset.act==='theme'&&!$('#modal').hidden){const t=$('#sheet [data-act=theme]');if(t)t.textContent='Cambiar a modo '+(isDark()?'claro':'oscuro')}
 });
 
 document.addEventListener('keydown',e=>{
@@ -766,6 +842,7 @@ if(AppP){
     if(view==='game'){save();show('home')}
     else if(view==='lesson')show('learn');
     else if(view==='learn')show('home');
+    else if(view==='settings')leaveSettings();
     else{save();AppP.exitApp()}
   });
   AppP.addListener('pause',save);
