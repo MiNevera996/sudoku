@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="fonts.css">
 <script>try{const t=(JSON.parse(localStorage.getItem('sudoku-sin-anuncios-v1')||'{}')||{}).theme;if(t)document.documentElement.classList.add('m-'+t)}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f17);--ink:light-dark(#12141c,#e6edf3);--mut:light-dark(#5b6075,#8b98a9);--brand:light-dark(#2a3ff5,#38bdf8);--band:light-dark(#2a3ff5,#0f1522);--bandmut:light-dark(#dfe3ff,#8b98a9);--sel:light-dark(#ffd23f,#22d3ee);--card:light-dark(#f1f3ff,#121826);--line:light-dark(transparent,#1f2a3a);--cell:light-dark(#fff,#0f1522);--thin:light-dark(#cfd3e6,#1c2635);--frame:light-dark(#12141c,#3b4c68);--peer:light-dark(#eef0ff,#17263b);--same:light-dark(#cdd4ff,#123b55);--bad:light-dark(#e5383b,#f87171);--badbg:light-dark(#ffe3e3,#3a1520);--ok:light-dark(#0f8a5f,#34d399);--z:light-dark(#dfe5ff,#132a3f);--xs:light-dark(#b9bfd8,#2f3d52);--x2:light-dark(#ff7a2f,#f59e0b);--onb:light-dark(#fff,#0b0f17)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f17);--ink:light-dark(#12141c,#e6edf3);--mut:light-dark(#5b6075,#8b98a9);--brand:light-dark(#2a3ff5,#38bdf8);--band:light-dark(#2a3ff5,#0f1522);--bandmut:light-dark(#dfe3ff,#8b98a9);--sel:light-dark(#ffd23f,#22d3ee);--card:light-dark(#f1f3ff,#121826);--line:light-dark(transparent,#1f2a3a);--cell:light-dark(#fff,#0f1522);--thin:light-dark(#cfd3e6,#1c2635);--frame:light-dark(#12141c,#3b4c68);--peer:light-dark(#eef0ff,#17263b);--same:light-dark(#cdd4ff,#123b55);--bad:light-dark(#e5383b,#f87171);--badbg:light-dark(#ffe3e3,#3a1520);--ok:light-dark(#0f8a5f,#34d399);--z:light-dark(#dfe5ff,#132a3f);--xs:light-dark(#b9bfd8,#2f3d52);--x2:light-dark(#ff7a2f,#f59e0b);--onb:light-dark(#fff,#0b0f17);--lv-facil:light-dark(#16a34a,#34d399);--lv-medio:light-dark(#0284c7,#38bdf8);--lv-dificil:light-dark(#7c3aed,#a78bfa);--lv-experto:light-dark(#d97706,#fbbf24);--lv-maestro:light-dark(#e11d48,#fb7185)}
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root.m-light{color-scheme:light}:root.m-dark{color-scheme:dark}
@@ -53,10 +53,11 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
 .lvm b{color:var(--ink);font-weight:600}
 .lv:disabled{opacity:.55;cursor:default}
 .lv:disabled .lvn{color:var(--mut)}
-.learnbtn{display:flex;align-items:center;gap:14px;width:100%;margin-top:22px;border:2px solid var(--brand);background:none;border-radius:14px;padding:14px 16px;text-align:left}
-.learnbtn b{font:700 18px Sora,sans-serif;color:var(--brand);display:block}
-.learnbtn small{color:var(--mut);font-size:14px}
-.learnbtn svg{margin-left:auto;flex:none;stroke:var(--brand)}
+.navs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.nv{border:0;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:14px 12px;text-align:left;display:grid;gap:4px;align-content:start;min-height:104px}
+.nv svg{stroke:var(--brand);margin-bottom:4px}
+.nv b{font:700 16px Sora,sans-serif}
+.nv small{font-size:12px;color:var(--mut);line-height:1.3}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
 .stats div{border-top:3px solid var(--brand);padding-top:8px}
 .stats b{display:block;font:700 28px Sora,sans-serif;font-variant-numeric:tabular-nums}
@@ -78,8 +79,12 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
     <div id="resumeBox"></div>
     <h2>Niveles</h2>
     <div class="lvs" id="levels"></div>
-    <button class="learnbtn" data-act="learn"><div><b>Técnicas</b><small>Cómo se llama lo que haces de cabeza, con ejemplos para practicar</small></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-    <div class="stats" id="stats"></div>
+    <div class="navs">
+      <button class="nv" data-act="retos"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg><b>Retos</b><small id="nvR"></small></button>
+      <button class="nv" data-act="stats"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Estadísticas</b><small id="nvS"></small></button>
+      <button class="nv" data-act="learn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21a2 2 0 002 0h13"/></svg><b>Técnicas</b><small>7 lecciones con ejemplos</small></button>
+    </div>
+    <div class="stats" id="hstats"></div>
     <p class="foot">Resuelve 5 sudokus de un nivel para desbloquear el siguiente. Después puedes seguir jugando cualquier nivel abierto sin límite.</p>
   </div>
 </section>
@@ -118,6 +123,7 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
 .tl{border:0;background:none;display:grid;justify-items:center;gap:3px;font-size:13px;color:var(--mut);padding:4px 0;min-height:44px;position:relative}
 .tl svg{width:26px;height:26px;stroke:var(--ink)}
 .tl.on{color:var(--brand);font-weight:600}
+.tl.off{opacity:.3}
 .tl.on svg{stroke:var(--brand)}
 .tl em{position:absolute;top:0;right:calc(50% - 26px);background:var(--brand);color:var(--onb);font:600 11px/1 Inter;font-style:normal;border-radius:9px;padding:3px 6px}
 .tl.on em{background:var(--sel);color:#0b0f17}
@@ -136,7 +142,7 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
     <button class="ib" data-act="settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
     <button class="ib" data-act="pause" aria-label="Pausa"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
   </div>
-  <div class="info"><span id="gErrBox">Errores <b id="gErr">0</b></span><span id="gTimeBox">Tiempo <b id="gTime">0:00</b></span></div>
+  <div class="info"><span id="gErrBox">Errores <b id="gErr">0</b></span><span id="gTimeBox"><span id="gTimeL">Tiempo</span> <b id="gTime">0:00</b></span></div>
   <div id="board" class="board"></div>
   <div class="tools">
     <button class="tl" data-act="undo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>Deshacer</button>
@@ -217,6 +223,97 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
     <button class="btn alt" data-act="tsol">Solución</button>
     <button class="btn" data-act="tnew">Otro ejemplo</button>
   </div>
+</section>
+
+<style>
+.dly{background:var(--band);color:light-dark(#fff,#e6edf3);border-radius:18px;padding:18px;margin-top:6px;box-shadow:inset 0 0 0 1px var(--line)}
+.dh{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.dly small{color:var(--bandmut);font-size:13px}
+.dly h2{font-size:30px;margin:4px 0 6px}
+.dly p{margin:0 0 14px;color:var(--bandmut);font-size:14px}
+.streak{text-align:center;flex:none}
+.streak b{display:block;font:700 34px/1 Sora,sans-serif}
+.streak span{font-size:12px;color:var(--bandmut)}
+.dly .btn{width:100%;background:var(--sel);color:#0b0f17}
+.cal{margin-top:16px}
+.cal>span{font-size:13px;color:var(--bandmut)}
+.cal>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px;text-align:center;font-size:12px}
+.cal b{font-weight:600;color:var(--bandmut)}
+.cal i{font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:light-dark(rgb(255 255 255/.12),#121826)}
+.cal i:empty{background:none}
+.cal i.on{background:var(--sel);color:#0b0f17;font-weight:700}
+.cal i.td{box-shadow:inset 0 0 0 2px var(--sel)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.chip{flex:none;border:0;border-radius:999px;padding:0 14px;min-height:40px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:7px}
+.chip.on{background:var(--brand);color:var(--onb)}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip.on i{box-shadow:0 0 0 2px var(--onb)}
+.mode{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.mode+.mode,.ach+.ach{border-top:1px solid var(--thin)}
+.mode>div,.ach>div{flex:1}
+.mode b{display:block;font:700 16px Sora,sans-serif}
+.mode small,.ach small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.mode em{display:block;font-style:normal;font-size:12px;color:var(--brand);margin-top:4px;font-weight:600}
+.mode .btn{min-height:44px;padding:0 16px;flex:none}
+.ach{display:flex;gap:12px;align-items:center;padding:12px 16px}
+.ach b{display:block;font-weight:600}
+.ach .bar{height:6px;margin:7px 0 0}
+.ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--thin)}
+.ach.ok .ic{background:var(--ok);box-shadow:none;color:var(--onb)}
+.ach em{font-style:normal;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.sh2{display:flex;justify-content:space-between;align-items:baseline;margin:28px 6px 0}
+.sh2 h2{font-size:22px}
+.sh2 span{color:var(--mut);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(min-width:480px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:12px 14px}
+.tile span{font-size:13px;color:var(--mut)}
+.tile b{display:block;font:700 24px Sora,sans-serif;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile small{font-size:12px;color:var(--mut)}
+.panel{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:14px}
+#chart{width:100%;display:block}
+.avg{display:grid;gap:14px}
+.avr{display:grid;grid-template-columns:76px minmax(0,1fr);gap:3px 10px;align-items:center;font-size:14px;font-weight:600}
+.avr .tr{height:12px;border-radius:6px;background:var(--thin);overflow:hidden}
+.avr .tr i{display:block;height:100%;border-radius:6px}
+.avr small{grid-column:2;font-size:12px;color:var(--mut);font-weight:400}
+.rec{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:10px 0;border-top:1px solid var(--thin);font-size:14px}
+.rec:first-child{border-top:0;padding-top:0}
+.rec>i{width:10px;height:10px;border-radius:50%}
+.rec small{display:block;color:var(--mut);font-size:12px}
+.rec b{font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mut);margin:12px 6px}
+</style>
+<section id="retos" class="scr sets" hidden>
+  <div class="top">
+    <button class="ib" data-act="home" aria-label="Volver al inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="ttl"><b>Retos</b><span>Diario, modos y logros</span></div>
+    <span style="width:44px"></span>
+  </div>
+  <div id="rDaily"></div>
+  <div class="sh2"><h2>Modos de reto</h2></div>
+  <h3>Nivel para los modos</h3>
+  <div class="chips" id="rLv"></div>
+  <div class="grp" id="rModes"></div>
+  <div class="sh2"><h2>Logros</h2><span id="rCount"></span></div>
+  <div id="rAch"></div>
+</section>
+
+<section id="stats" class="scr sets" hidden>
+  <div class="top">
+    <button class="ib" data-act="home" aria-label="Volver al inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="ttl"><b>Estadísticas</b><span id="sSub">Todos los niveles</span></div>
+    <span style="width:44px"></span>
+  </div>
+  <div class="chips" id="sFil" style="margin-top:12px"></div>
+  <div class="tiles" id="sTiles"></div>
+  <h3>Histórico de tiempos</h3>
+  <div class="panel"><svg id="chart" role="img" aria-label="Tiempo de cada partida resuelta"></svg></div>
+  <p class="note" id="sChartNote"></p>
+  <div id="sAvgBox"><h3>Tiempo medio por nivel</h3><div class="panel avg" id="sAvg"></div></div>
+  <h3>Últimas partidas</h3>
+  <div class="panel" id="sRec"></div>
+  <p class="note" id="sLegacy"></p>
 </section>
 
 <style>
@@ -512,6 +609,15 @@ try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==='object')S=Ob
 if(!S.learn)S.learn={};
 const CFG_DEF={check:true,limit:false,autonotes:true,hide:true,timer:true,area:true,same:true,dup:true,vib:true};
 S.cfg=Object.assign({},CFG_DEF,S.cfg||{});
+for(const k of['started','tplay','daily','ach'])if(!S[k]||typeof S[k]!=='object')S[k]={};
+if(!Array.isArray(S.hist))S.hist=[];
+if(!Object.keys(S.started).length)for(const k in S.prog)S.started[k]=S.prog[k];
+for(const k of['streak','bestStreak','cleanRun','bestClean'])S[k]=S[k]||0;
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const LVI=k=>LV.findIndex(l=>l.k===k);
+const MODES={daily:{n:'Reto diario'},clock:{n:'Contrarreloj',d:'Resuélvelo antes de que se acabe el tiempo.'},sudden:{n:'Muerte súbita',d:'Un solo error y se acabó.'},nonotes:{n:'Sin lápiz',d:'Las notas están desactivadas. Todo de cabeza.'},paper:{n:'Modo papel',d:'Sin resaltados, sin pistas y sin avisos de error. Como en el periódico.'}};
+const CLOCK={facil:300,medio:600,dificil:900,experto:1500,maestro:2400};
+const fmtL=t=>{const h=t/3600|0,m=(t/60|0)%60;return h?h+' h '+m+' min':m?m+' min':t+' s'};
 const seen=new Set(S.seen);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const hash=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
@@ -555,7 +661,7 @@ async function fresh(lvl){
 /* ---------- Inicio ---------- */
 function renderHome(){
   const c=S.cur;
-  $('#resumeBox').innerHTML=c&&!c.won?`<button class="resume" data-act="resume"><div><b>Continuar partida</b><small>${LVN(c.lvl)} · nº ${c.n} · ${fmt(c.time)}</small></div><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b0f17"><path d="M8 5v14l11-7z"/></svg></button>`:'';
+  $('#resumeBox').innerHTML=c&&!c.won&&!c.over?`<button class="resume" data-act="resume"><div><b>Continuar partida</b><small>${c.mode?MODES[c.mode].n+' · ':''}${LVN(c.lvl)}${c.mode?'':' · nº '+c.n} · ${fmt(c.time)}</small></div><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b0f17"><path d="M8 5v14l11-7z"/></svg></button>`:'';
   $('#levels').innerHTML=LV.map((l,i)=>{
     const p=S.prog[l.k]||0,open=unlocked(i),b=S.best[l.k];
     const dots=Array.from({length:NEED},(_,k)=>`<i class="${k<p?(p>=NEED?'ok':'on'):''}"></i>`).join('');
@@ -564,8 +670,9 @@ function renderHome(){
       :`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Resuelve ${NEED} en ${LV[i-1].n} para abrirlo (${Math.min(S.prog[LV[i-1].k]||0,NEED)}/${NEED})</span>`;
     return`<button class="lv" data-act="play" data-l="${l.k}" ${open?'':'disabled'}><span class="lvn">${l.n}</span><span class="dots" aria-label="${Math.min(p,NEED)} de ${NEED}">${dots}</span><span class="lvd">${l.d}</span><span class="lvm">${meta}</span></button>`
   }).join('');
+  $('#nvR').textContent=S.daily[today()]?'Diario hecho hoy':'Diario pendiente';$('#nvS').textContent=(S.solved||0)+' resueltos';
   const lvOpen=LV.filter((_,i)=>unlocked(i)).length;
-  $('#stats').innerHTML=`<div><b>${S.solved||0}</b><span>resueltos</span></div><div><b>${S.seen.length}</b><span>tableros distintos</span></div><div><b>${lvOpen}/5</b><span>niveles abiertos</span></div>`;
+  $('#hstats').innerHTML=`<div><b>${S.solved||0}</b><span>resueltos</span></div><div><b>${S.seen.length}</b><span>tableros distintos</span></div><div><b>${lvOpen}/5</b><span>niveles abiertos</span></div>`;
 }
 
 /* ---------- Tableros ---------- */
@@ -580,8 +687,14 @@ $('#pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>`<button data-act="num" data-d="$
 const padBtns=[...$('#pad').children];
 
 /* ---------- Partida ---------- */
+function eff(){const K=Object.assign({},S.cfg),m=S.cur&&S.cur.mode;
+  if(m==='paper')Object.assign(K,{check:false,limit:false,area:false,same:false,dup:false,hide:false,autonotes:false});
+  if(m==='sudden')K.check=true;
+  return K}
+const maxErr=c=>{const K=eff();return c.mode==='sudden'?1:K.check&&K.limit&&!c.nolimit?3:0};
+const clockTxt=c=>c.mode==='clock'?fmt(Math.max(0,CLOCK[c.lvl]-c.time)):fmt(c.time);
 function render(){
-  const c=S.cur,K=S.cfg;if(!c)return;
+  const c=S.cur,K=eff();if(!c)return;
   const sv=sel>=0?c.val[sel]:0,peer=new Set(sel>=0?PEERS[sel]:[]);
   for(let i=0;i<81;i++){
     const el=cells[i],v=c.val[i];let cls='cell';
@@ -596,49 +709,59 @@ function render(){
   $('#pad').classList.toggle('notes',notesMode);
   $('#tNotes').classList.toggle('on',notesMode);$('#nState').textContent=notesMode?'SÍ':'NO';
   $('#hLeft').textContent=c.hints;
-  $('#gLvl').textContent=LVN(c.lvl);$('#gNum').textContent='Sudoku nº '+c.n;
-  $('#gErr').textContent=K.check&&K.limit&&!c.nolimit?c.err+'/3':c.err;$('#gTime').textContent=fmt(c.time);
-  $('#gErrBox').style.visibility=K.check?'':'hidden';$('#gTimeBox').style.visibility=K.timer?'':'hidden';
+  $('#gLvl').textContent=LVN(c.lvl);$('#gNum').textContent=c.mode?MODES[c.mode].n:'Sudoku nº '+c.n;
+  const mx=maxErr(c);$('#gErr').textContent=mx?c.err+'/'+mx:c.err;$('#gTime').textContent=clockTxt(c);$('#gTimeL').textContent=c.mode==='clock'?'Quedan':'Tiempo';
+  $('#gErrBox').style.visibility=K.check?'':'hidden';$('#gTimeBox').style.visibility=K.timer||c.mode==='clock'?'':'hidden';
+  $('#tNotes').classList.toggle('off',c.mode==='nonotes');
 }
-function show(v){view=v;for(const s of['home','game','learn','lesson','settings'])$('#'+s).hidden=v!==s;window.scrollTo(0,0);bars();
-  if(v==='home')renderHome();else if(v==='game')render();else if(v==='learn')renderLearn();else if(v==='settings')renderSettings()}
+function show(v){view=v;for(const s of['home','game','learn','lesson','settings','retos','stats'])$('#'+s).hidden=v!==s;window.scrollTo(0,0);bars();
+  if(v==='home')renderHome();else if(v==='game')render();else if(v==='learn')renderLearn();else if(v==='settings')renderSettings();else if(v==='retos')renderRetos();else if(v==='stats')renderStats()}
 const solvedAll=c=>c.val.every((v,k)=>v===c.sol[k]);
 
-async function start(lvl){
+function askStart(l,m){const c=S.cur;
+  if(c&&!c.won&&!c.over&&(c.time>10||c.hist.length)){
+    modal(`<h3>Tienes uno a medias</h3><p>${c.mode?MODES[c.mode].n+' · ':''}${LVN(c.lvl)}, llevas ${fmt(c.time)}. Si empiezas otro, ese se pierde y se corta tu racha.</p><div class="btns"><button class="btn" data-act="resume">Seguir con el que tenía</button><button class="btn alt" data-act="go" data-l="${l}" data-m="${m||''}">Empezar ${m?MODES[m].n.toLowerCase():'uno nuevo'} de ${LVN(l)}</button></div>`)
+  }else start(l,m)}
+async function start(lvl,mode){
+  mode=mode||null;const pv=S.cur;
+  if(pv&&!pv.won&&!pv.over&&(pv.time>10||pv.hist.length)){S.streak=0;S.cleanRun=0}
   modal('<div class="spin"></div><p>Generando un sudoku que nunca has visto…</p>');
-  const r=await fresh(lvl);
-  S.cur={lvl,n:(S.prog[lvl]||0)+1,puz:r.puz,sol:r.sol,val:r.puz.slice(),notes:Array(81).fill(0),fix:Array(81).fill(0),err:0,hints:3,time:0,hist:[],won:false};
+  const r=await fresh(lvl),h0=mode==='paper'?0:3;
+  S.started[lvl]=(S.started[lvl]||0)+1;
+  S.cur={lvl,mode,date:today(),n:(S.prog[lvl]||0)+1,puz:r.puz,sol:r.sol,val:r.puz.slice(),notes:Array(81).fill(0),fix:Array(81).fill(0),err:0,hints:h0,h0,time:0,hist:[],won:false};
   save();close();sel=-1;notesMode=false;paused=false;board.classList.remove('won');$('#game').classList.remove('paused');
   show('game');prefetch(lvl);
 }
 
 function input(d){
-  const c=S.cur;if(!c||c.won||sel<0)return;const i=sel;if(c.puz[i]||c.fix[i])return;
-  if(notesMode){if(c.val[i])return;c.hist.push({i,v:0,n:c.notes[i],pn:[]});c.notes[i]^=1<<d}
+  const c=S.cur;if(!c||c.won||c.over||sel<0)return;const i=sel;if(c.puz[i]||c.fix[i])return;
+  if(notesMode){if(c.val[i])return;c.hist.push({i,v:0,n:c.notes[i],pn:[]});c.notes[i]^=1<<d;c.un=1}
   else{
     if(c.val[i]===d)return;
-    const h={i,v:c.val[i],n:c.notes[i],pn:[]},K=S.cfg;c.val[i]=d;c.notes[i]=0;
+    const h={i,v:c.val[i],n:c.notes[i],pn:[]},K=eff();c.val[i]=d;c.notes[i]=0;
     if(K.check&&d!==c.sol[i]){c.err++;buzz(cells[i])}
     else if(K.autonotes)for(const p of PEERS[i])if(c.notes[p]&(1<<d)){h.pn.push([p,c.notes[p]]);c.notes[p]&=~(1<<d)}
     c.hist.push(h)
   }
   if(c.hist.length>300)c.hist.shift();
   save();render();
+  const mx=maxErr(c);
   if(solvedAll(c))win();
-  else if(S.cfg.check&&S.cfg.limit&&!c.nolimit&&c.err>=3)lose();
-  else if(!S.cfg.check&&!notesMode&&c.val.every(v=>v))toast('El tablero está lleno, pero hay algún error')
+  else if(mx&&c.err>=mx)lose(c.mode==='sudden'?'sudden':'limit');
+  else if(!eff().check&&!notesMode&&c.val.every(v=>v))toast('El tablero está lleno, pero hay algún error')
 }
 function erase(){
-  const c=S.cur;if(!c||c.won||sel<0)return;const i=sel;
+  const c=S.cur;if(!c||c.won||c.over||sel<0)return;const i=sel;
   if(c.puz[i]||c.fix[i]||(!c.val[i]&&!c.notes[i]))return;
   c.hist.push({i,v:c.val[i],n:c.notes[i],pn:[]});c.val[i]=0;c.notes[i]=0;save();render()
 }
 function undo(){
-  const c=S.cur;if(!c||c.won)return;const h=c.hist.pop();if(!h){toast('Nada que deshacer');return}
+  const c=S.cur;if(!c||c.won||c.over)return;const h=c.hist.pop();if(!h){toast('Nada que deshacer');return}
   c.val[h.i]=h.v;c.notes[h.i]=h.n;for(const[p,m]of h.pn)c.notes[p]=m;sel=h.i;save();render()
 }
 function hint(){
-  const c=S.cur;if(!c||c.won)return;
+  const c=S.cur;if(!c||c.won||c.over)return;
+  if(c.mode==='paper'){toast('En modo papel no hay pistas');return}
   if(!c.hints){toast('Ya no quedan pistas en este sudoku');return}
   const ok=k=>!c.puz[k]&&!c.fix[k]&&c.val[k]!==c.sol[k];
   let i=sel;
@@ -657,20 +780,125 @@ function win(){
   const c=S.cur;c.won=true;
   const before=S.prog[c.lvl]||0;S.prog[c.lvl]=before+1;S.solved=(S.solved||0)+1;
   const rec=!S.best[c.lvl]||c.time<S.best[c.lvl];if(rec)S.best[c.lvl]=c.time;
+  S.hist.push({d:Date.now(),l:c.lvl,s:c.time,e:c.err,h:(c.h0??3)-c.hints,n:c.un?1:0,m:c.mode||''});
+  if(c.lost)S.streak=0;else{S.streak++;S.bestStreak=Math.max(S.bestStreak,S.streak)}
+  if(!c.err&&!c.lost){S.cleanRun++;S.bestClean=Math.max(S.bestClean,S.cleanRun)}else S.cleanRun=0;
+  if(c.mode==='daily'&&!S.daily[c.date])S.daily[c.date]=c.time;
+  const got=checkAch();
   save();sel=-1;render();board.classList.add('won');
   const idx=LV.findIndex(l=>l.k===c.lvl),next=LV[idx+1],p=S.prog[c.lvl];
   let prog='';
   if(next&&p===NEED)prog=`<div class="unl">Nivel desbloqueado: ${next.n}</div>`;
   else if(next&&p<NEED)prog=`<p>Te ${NEED-p===1?'falta 1':'faltan '+(NEED-p)} de ${LVN(c.lvl)} para abrir ${next.n}</p><div class="bar"><i style="width:${p/NEED*100}%"></i></div>`;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  setTimeout(()=>modal(`<h3>¡Resuelto!</h3><p>${LVN(c.lvl)} · sudoku nº ${c.n}${rec?' · nuevo récord':''}</p>
-    <div class="kv"><div><b>${fmt(c.time)}</b><span>tiempo</span></div><div><b>${c.err}</b><span>errores</span></div><div><b>${3-c.hints}</b><span>pistas</span></div></div>
-    ${prog}<div class="btns">${next&&p===NEED?`<button class="btn" data-act="go" data-l="${next.k}">Probar ${next.n}</button><button class="btn alt" data-act="next">Otro de ${LVN(c.lvl)}</button>`:`<button class="btn" data-act="next">Siguiente sudoku</button>`}<button class="btn alt" data-act="home">Inicio</button></div>`),reduce?0:1300);
+  const ach=got.map(a=>`<div class="unl">Logro conseguido: ${a.n}</div>`).join('');
+  const btns=c.mode==='daily'?`<button class="btn" data-act="retos">Ver retos</button>`
+    :c.mode?`<button class="btn" data-act="next">Jugar otra vez</button><button class="btn alt" data-act="retos">Retos</button>`
+    :next&&p===NEED?`<button class="btn" data-act="go" data-l="${next.k}">Probar ${next.n}</button><button class="btn alt" data-act="next">Otro de ${LVN(c.lvl)}</button>`:`<button class="btn" data-act="next">Siguiente sudoku</button>`;
+  setTimeout(()=>modal(`<h3>¡Resuelto!</h3><p>${c.mode?MODES[c.mode].n+' · ':''}${LVN(c.lvl)}${c.mode?'':' · sudoku nº '+c.n}${rec?' · nuevo récord':''}</p>
+    <div class="kv"><div><b>${fmt(c.time)}</b><span>tiempo</span></div><div><b>${c.err}</b><span>errores</span></div><div><b>${(c.h0??3)-c.hints}</b><span>pistas</span></div></div>
+    ${ach}${prog}<div class="btns">${btns}<button class="btn alt" data-act="home">Inicio</button></div>`),reduce?0:1300);
 }
 
-function lose(){
-  const c=S.cur;paused=true;save();
+function lose(kind){
+  const c=S.cur;paused=true;c.lost=true;S.streak=0;S.cleanRun=0;
+  if(kind!=='limit'){c.over=true;save();
+    modal(`<h3>${kind==='time'?'Se acabó el tiempo':'Un error y fuera'}</h3><p>${MODES[c.mode].n} en ${LVN(c.lvl)}. A la próxima cae.</p><div class="btns"><button class="btn" data-act="next">Otro intento</button><button class="btn alt" data-act="retos">Retos</button><button class="btn alt" data-act="home">Inicio</button></div>`);return}
+  save();
   modal(`<h3>Tres errores</h3><p>Se acabó este sudoku. Puedes seguir sin límite, pero ya sabes que no vale tanto.</p><div class="btns"><button class="btn" data-act="next">Empezar otro de ${LVN(c.lvl)}</button><button class="btn alt" data-act="cont">Seguir sin límite</button><button class="btn alt" data-act="home">Inicio</button></div>`)
+}
+
+/* ---------- Retos ---------- */
+const DROT=['maestro','facil','medio','dificil','medio','dificil','experto'];
+function dailyLevel(){const want=LVI(DROT[new Date().getDay()]);let hi=0;LV.forEach((_,i)=>{if(unlocked(i))hi=i});return LV[Math.min(want,hi)].k}
+function dailyStreak(){let n=0;const d=new Date();if(!S.daily[today(d)])d.setDate(d.getDate()-1);while(S.daily[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function bestDaily(){let b=0,run=0,prev=null;for(const k of Object.keys(S.daily).sort()){const t=new Date(k+'T12:00:00');run=prev&&Math.round((t-prev)/864e5)===1?run+1:1;b=Math.max(b,run);prev=t}return b}
+const H=()=>S.hist,once=f=>()=>[H().some(f)?1:0,1];
+const TGT={facil:240,medio:420,dificil:720,experto:1200,maestro:1800};
+const ACH=[
+  {g:'Volumen',id:'v10',n:'Diez de diez',d:'Resuelve 10 sudokus.',p:()=>[S.solved||0,10]},
+  {g:'Volumen',id:'v50',n:'Medio centenar',d:'Resuelve 50 sudokus.',p:()=>[S.solved||0,50]},
+  {g:'Volumen',id:'v100',n:'Centurión',d:'Resuelve 100 sudokus.',p:()=>[S.solved||0,100]},
+  {g:'Volumen',id:'all5',n:'De todo un poco',d:'Resuelve al menos uno de cada nivel.',p:()=>[LV.filter(l=>S.prog[l.k]).length,5]},
+  ...LV.map(l=>({g:'Velocidad',id:'t_'+l.k,n:l.n+' exprés',d:`Resuelve un ${l.n} en menos de ${fmt(TGT[l.k])}.`,p:()=>[S.best[l.k]&&S.best[l.k]<TGT[l.k]?1:0,1],x:()=>S.best[l.k]?'tu mejor: '+fmt(S.best[l.k]):''})),
+  {g:'Precisión',id:'p1',n:'Limpio',d:'Resuelve un sudoku sin ningún error.',p:once(e=>!e.e)},
+  {g:'Precisión',id:'p5',n:'Cirujano',d:'Encadena 5 sudokus seguidos sin errores.',p:()=>[S.bestClean,5]},
+  {g:'Precisión',id:'pm',n:'Maestro impecable',d:'Resuelve un Maestro sin errores.',p:once(e=>e.l==='maestro'&&!e.e)},
+  {g:'Sin ayudas',id:'n1',n:'Sin lápiz',d:'Resuelve un Difícil o superior sin usar notas.',p:once(e=>LVI(e.l)>=2&&!e.n)},
+  {g:'Sin ayudas',id:'n2',n:'A pelo',d:'Resuelve un Maestro sin notas ni pistas.',p:once(e=>e.l==='maestro'&&!e.n&&!e.h)},
+  {g:'Sin ayudas',id:'h10',n:'Autosuficiente',d:'Resuelve 10 sudokus sin pedir pistas.',p:()=>[H().filter(e=>!e.h).length,10]},
+  {g:'Constancia',id:'s5',n:'En racha',d:'Gana 5 seguidos sin abandonar ni perder.',p:()=>[S.bestStreak,5]},
+  {g:'Constancia',id:'s15',n:'Imparable',d:'Gana 15 seguidos.',p:()=>[S.bestStreak,15]},
+  {g:'Constancia',id:'d7',n:'Semana completa',d:'Haz el reto diario 7 días seguidos.',p:()=>[bestDaily(),7]},
+  {g:'Constancia',id:'d30',n:'Mes completo',d:'Haz el reto diario 30 días seguidos.',p:()=>[bestDaily(),30]},
+  {g:'Modos',id:'m_clock',n:'Contra el reloj',d:'Gana una contrarreloj.',p:once(e=>e.m==='clock')},
+  {g:'Modos',id:'m_sudden',n:'Sangre fría',d:'Gana en muerte súbita.',p:once(e=>e.m==='sudden')},
+  {g:'Modos',id:'m_nonotes',n:'Todo de cabeza',d:'Gana el modo sin lápiz.',p:once(e=>e.m==='nonotes')},
+  {g:'Modos',id:'m_paper',n:'Como en el periódico',d:'Gana el modo papel.',p:once(e=>e.m==='paper')},
+  {g:'Modos',id:'m_hard',n:'Papel y Maestro',d:'Gana el modo papel en Maestro.',p:once(e=>e.m==='paper'&&e.l==='maestro')},
+  {g:'Modos',id:'m_all',n:'Todoterreno',d:'Gana los cuatro modos de reto.',p:()=>[['clock','sudden','nonotes','paper'].filter(m=>H().some(e=>e.m===m)).length,4]},
+  {g:'Aprendizaje',id:'l7',n:'Alumno aplicado',d:'Resuelve un ejemplo de cada técnica del tutorial.',p:()=>[TK.filter(t=>S.learn[t.k]).length,7]},
+  {g:'Aprendizaje',id:'l50',n:'Profe',d:'Resuelve 50 ejemplos del tutorial.',p:()=>[Object.values(S.learn).reduce((a,b)=>a+b,0),50]}
+];
+function checkAch(){const got=[];for(const a of ACH){const[v,g]=a.p();if(v>=g&&!S.ach[a.id]){S.ach[a.id]=Date.now();got.push(a)}}return got}
+const TICK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+function renderRetos(){
+  const dk=today(),done=S.daily[dk],dl=dailyLevel(),c=S.cur,inprog=c&&c.mode==='daily'&&c.date===dk&&!c.won&&!c.over;
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+  let cal=['L','M','X','J','V','S','D'].map(w=>`<b>${w}</b>`).join('')+'<i></i>'.repeat(first);
+  for(let d=1;d<=days;d++){const k=today(new Date(y,m,d));cal+=`<i class="${S.daily[k]?'on':''}${k===dk?' td':''}">${d}</i>`}
+  $('#rDaily').innerHTML=`<div class="dly"><div class="dh"><div><small>Reto diario · ${now.toLocaleDateString('es-ES',{weekday:'long',day:'numeric'})}</small><h2>${LVN(dl)}</h2><p>${done?`Hecho hoy en ${fmt(done)}. Mañana, otro.`:'Un sudoku nuevo cada día. Cuanto más avanza la semana, más difícil.'}</p></div><div class="streak"><b>${dailyStreak()}</b><span>días<br>seguidos</span></div></div>${done?'':`<button class="btn" data-act="daily">${inprog?'Continuar el de hoy':'Jugar el de hoy'}</button>`}<div class="cal"><span>${now.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}</span><div>${cal}</div></div></div>`;
+  const open=LV.filter((_,i)=>unlocked(i));if(!open.some(l=>l.k===S.mlvl))S.mlvl=open[open.length-1].k;
+  $('#rLv').innerHTML=open.map(l=>`<button class="chip${l.k===S.mlvl?' on':''}" data-act="mlvl" data-l="${l.k}" aria-pressed="${l.k===S.mlvl}">${l.n}</button>`).join('');
+  $('#rModes').innerHTML=['clock','sudden','nonotes','paper'].map(md=>{const w=H().filter(e=>e.m===md&&e.l===S.mlvl),b=w.length?Math.min(...w.map(e=>e.s)):0;
+    return`<div class="mode"><div><b>${MODES[md].n}</b><small>${MODES[md].d}${md==='clock'?` En ${LVN(S.mlvl)} tienes ${fmt(CLOCK[S.mlvl])}.`:''}</small><em>${w.length?`${w.length} ganad${w.length>1?'os':'o'} · mejor ${fmt(b)}`:'Aún sin ganar en este nivel'}</em></div><button class="btn" data-act="mode" data-m="${md}">Jugar</button></div>`}).join('');
+  const list=ACH.map(a=>{const[v,g]=a.p();return Object.assign({},a,{v:Math.min(v,g),g:g,ok:!!S.ach[a.id]||v>=g,grp:a.g})});
+  $('#rCount').textContent=list.filter(a=>a.ok).length+' de '+list.length;
+  let html='';for(const grp of[...new Set(list.map(a=>a.grp))]){
+    html+=`<h3>${grp}</h3><div class="grp">`+list.filter(a=>a.grp===grp).map(a=>{const x=a.x?a.x():'';
+      return`<div class="ach${a.ok?' ok':''}"><span class="ic">${a.ok?TICK:''}</span><div><b>${a.n}</b><small>${a.d}${x?' · '+x:''}</small>${a.g>1&&!a.ok?`<div class="bar"><i style="width:${a.v/a.g*100}%"></i></div>`:''}</div><em>${a.ok?'':a.g>1?a.v+'/'+a.g:''}</em></div>`}).join('')+'</div>'}
+  $('#rAch').innerHTML=html;
+}
+
+/* ---------- Estadísticas ---------- */
+const lvc=k=>`var(--lv-${k})`;
+function renderStats(){
+  const f=S.sf||'all',all=f==='all',hs=all?S.hist:S.hist.filter(e=>e.l===f),ks=all?LV.map(l=>l.k):[f];
+  $('#sSub').textContent=all?'Todos los niveles':LVN(f);
+  $('#sFil').innerHTML=[['all','Todos'],...LV.map(l=>[l.k,l.n])].map(([k,n])=>`<button class="chip${k===f?' on':''}" data-act="sf" data-f="${k}" aria-pressed="${k===f}">${k==='all'?'':`<i style="background:${lvc(k)}"></i>`}${n}</button>`).join('');
+  const sum=o=>ks.reduce((a,k)=>a+(o[k]||0),0),st=sum(S.started),wn=sum(S.prog),tp=sum(S.tplay);
+  const avg=hs.length?Math.round(hs.reduce((a,e)=>a+e.s,0)/hs.length):0;
+  const bests=[...hs.map(e=>e.s),...ks.map(k=>S.best[k]).filter(Boolean)],best=bests.length?Math.min(...bests):0;
+  const tiles=[['Jugadas',st],['Ganadas',wn],['Victorias',st?Math.round(Math.min(wn,st)/st*100)+'%':'—'],['Mejor tiempo',best?fmt(best):'—'],['Tiempo medio',avg?fmt(avg):'—'],['Tiempo jugado',fmtL(tp)],['Sin errores',hs.filter(e=>!e.e).length,hs.length?'de '+hs.length:''],['Sin pistas',hs.filter(e=>!e.h).length,hs.length?'de '+hs.length:'']];
+  if(all)tiles.push(['Racha',S.streak,'mejor '+S.bestStreak]);
+  $('#sTiles').innerHTML=tiles.map(([a,b,c])=>`<div class="tile"><span>${a}</span><b>${b}</b>${c?`<small>${c}</small>`:''}</div>`).join('');
+  const n=Math.min(hs.length,60);$('#sChartNote').textContent=n?`${n===hs.length?'Todas tus':'Tus últimas '+n} partidas resueltas, de la más antigua a la más reciente.${all?' El color indica el nivel.':' La línea discontinua es tu media.'}`:'';
+  $('#sAvgBox').hidden=!all;
+  if(all){const rows=LV.map(l=>{const w=S.hist.filter(e=>e.l===l.k);const bs=[...w.map(e=>e.s),S.best[l.k]].filter(Boolean);return{k:l.k,n:l.n,c:w.length,a:w.length?Math.round(w.reduce((x,e)=>x+e.s,0)/w.length):0,b:bs.length?Math.min(...bs):0}});
+    const mxA=Math.max(1,...rows.map(r=>r.a));
+    $('#sAvg').innerHTML=rows.map(r=>`<div class="avr"><span>${r.n}</span><div class="tr"><i style="width:${r.a/mxA*100}%;background:${lvc(r.k)}"></i></div><small>${r.c?`media <b>${fmt(r.a)}</b> · mejor ${fmt(r.b)} · ${r.c} partida${r.c>1?'s':''}`:'sin partidas todavía'}</small></div>`).join('')
+      +`<div class="avr"><span>Global</span><div class="tr"><i style="width:${avg/mxA*100}%;background:var(--ink)"></i></div><small>${avg?`media <b>${fmt(avg)}</b> en ${hs.length} partidas · ${fmtL(tp)} jugados en total`:'sin partidas todavía'}</small></div>`}
+  const rec=hs.slice(-15).reverse();
+  $('#sRec').innerHTML=rec.length?rec.map(e=>{const d=new Date(e.d);return`<div class="rec"><i style="background:${lvc(e.l)}"></i><div>${LVN(e.l)}${e.m?' · '+MODES[e.m].n:''}<small>${d.toLocaleDateString('es-ES',{day:'numeric',month:'short'})} · ${e.e} error${e.e===1?'':'es'}${e.h?' · '+e.h+' pista'+(e.h>1?'s':''):''}${e.n?'':' · sin notas'}</small></div><b>${fmt(e.s)}</b></div>`}).join(''):'<p class="note" style="margin:0">Aún no hay partidas terminadas aquí.</p>';
+  const old=(all?S.solved||0:S.prog[f]||0)-hs.length;
+  $('#sLegacy').textContent=old>0?`${old} partida${old>1?'s':''} ganada${old>1?'s':''} antes de esta versión no tienen tiempos guardados: cuentan en ganadas y mejor tiempo, pero no en el histórico.`:'';
+  drawChart();
+}
+let chartRO=null;
+function drawChart(){
+  const svg=$('#chart');if(view!=='stats')return;
+  if(!chartRO){chartRO=new ResizeObserver(()=>drawChart());chartRO.observe(svg)}
+  const f=S.sf||'all',hs=(f==='all'?S.hist:S.hist.filter(e=>e.l===f)).slice(-60);
+  const W=svg.clientWidth||320,Ht=210,L=42,B=20,T=12;svg.setAttribute('viewBox',`0 0 ${W} ${Ht}`);svg.setAttribute('height',Ht);
+  if(!hs.length){svg.innerHTML=`<text x="${W/2}" y="${Ht/2}" text-anchor="middle" style="fill:var(--mut);font-size:14px">Aún no hay partidas terminadas aquí</text>`;return}
+  const mx=Math.max(...hs.map(e=>e.s))*1.12,ys=v=>T+(Ht-T-B)*(1-v/mx),step=(W-L)/hs.length,bw=Math.max(2,Math.min(26,step*.7));
+  let s='';
+  for(const t of[0,.45,.9]){const v=Math.round(mx*t),yy=ys(v);s+=`<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" style="stroke:var(--thin)"/><text x="${L-6}" y="${yy+4}" text-anchor="end" style="fill:var(--mut);font-size:11px">${fmt(v)}</text>`}
+  hs.forEach((e,i)=>{const x=L+i*step+(step-bw)/2,yy=ys(e.s);s+=`<rect x="${x}" y="${yy}" width="${bw}" height="${Math.max(1,ys(0)-yy)}" rx="2" style="fill:${lvc(e.l)}"><title>${LVN(e.l)} · ${fmt(e.s)}</title></rect>`});
+  const dd=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  s+=`<text x="${L}" y="${Ht-4}" style="fill:var(--mut);font-size:11px">${dd(hs[0].d)}</text><text x="${W}" y="${Ht-4}" text-anchor="end" style="fill:var(--mut);font-size:11px">${dd(hs[hs.length-1].d)}</text>`;
+  if(f!=='all'&&hs.length>1){const a=hs.reduce((x,e)=>x+e.s,0)/hs.length,yy=ys(a);s+=`<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" style="stroke:var(--ink);stroke-dasharray:5 4;stroke-width:1.5"/><text x="${W-4}" y="${yy-6}" text-anchor="end" style="fill:var(--ink);font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px">media ${fmt(Math.round(a))}</text>`}
+  svg.innerHTML=s;
 }
 
 /* ---------- Ajustes ---------- */
@@ -758,7 +986,7 @@ function tapT(i){
   if(T.done||ex.v[i])return;
   const m=$('#tmsg');
   if(i===ex.target){
-    T.done=true;T.step=ex.steps.length-1;S.learn[T.k]=(S.learn[T.k]||0)+1;save();
+    T.done=true;T.step=ex.steps.length-1;S.learn[T.k]=(S.learn[T.k]||0)+1;{const g=checkAch();if(g.length)setTimeout(()=>toast('Logro conseguido: '+g.map(a=>a.n).join(', ')),600)}save();
     m.textContent=`¡Eso es! Un ${ex.d}. Así se razona:`;m.className='msg good'
   }else{
     buzz(tcells[i]);m.textContent='Ahí no. Prueba otra vez o pide una pista.';m.className='msg bad'
@@ -779,26 +1007,28 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const c=S.cur;
   switch(b.dataset.act){
-    case'play':{
-      const l=b.dataset.l;
-      if(c&&!c.won&&(c.time>10||c.hist.length)){
-        modal(`<h3>Tienes uno a medias</h3><p>${LVN(c.lvl)} nº ${c.n}, llevas ${fmt(c.time)}. Si empiezas otro, ese se pierde.</p><div class="btns"><button class="btn" data-act="resume">Seguir con el que tenía</button><button class="btn alt" data-act="go" data-l="${l}">Empezar uno nuevo de ${LVN(l)}</button></div>`)
-      }else start(l);break}
-    case'go':start(b.dataset.l);break;
-    case'next':start(c.lvl);break;
+    case'play':askStart(b.dataset.l,null);break;
+    case'go':start(b.dataset.l,b.dataset.m);break;
+    case'next':start(c.lvl,c.mode==='daily'?null:c.mode);break;
+    case'retos':close();paused=false;$('#game').classList.remove('paused');show('retos');break;
+    case'stats':show('stats');break;
+    case'sf':S.sf=b.dataset.f;save();renderStats();break;
+    case'mlvl':S.mlvl=b.dataset.l;save();renderRetos();break;
+    case'mode':askStart(S.mlvl,b.dataset.m);break;
+    case'daily':if(c&&c.mode==='daily'&&c.date===today()&&!c.won&&!c.over){paused=false;sel=-1;show('game')}else askStart(dailyLevel(),'daily');break;
     case'resume':close();paused=false;$('#game').classList.remove('paused');sel=-1;show('game');break;
     case'home':close();paused=false;$('#game').classList.remove('paused');show('home');break;
     case'num':input(+b.dataset.d);break;
     case'erase':erase();break;
     case'undo':undo();break;
     case'hint':hint();break;
-    case'notes':notesMode=!notesMode;render();break;
+    case'notes':if(c&&c.mode==='nonotes'){toast('En este reto no hay notas');break}notesMode=!notesMode;render();break;
     case'settings':setFrom=view==='settings'?setFrom:view;close();if(view==='game')paused=true;show('settings');break;
     case'setback':leaveSettings();break;
     case'opt':S.cfg[b.dataset.k]=!S.cfg[b.dataset.k];save();renderSettings();break;
     case'setTheme':S.theme=b.dataset.t==='auto'?null:b.dataset.t;save();applyTheme();renderSettings();break;
-    case'reset':modal(`<h3>¿Borrar todo?</h3><p>Se borran los niveles desbloqueados, los récords, la partida a medias y los ejercicios del tutorial. Los ajustes se quedan, y los sudokus que ya has jugado siguen sin repetirse.</p><div class="btns"><button class="btn red" data-act="resetok">Sí, borrar el progreso</button><button class="btn alt" data-act="x">Cancelar</button></div>`);break;
-    case'resetok':S.prog={};S.best={};S.cur=null;S.solved=0;S.learn={};save();close();toast('Progreso borrado');break;
+    case'reset':modal(`<h3>¿Borrar todo?</h3><p>Se borran los niveles desbloqueados, los récords, las estadísticas, los retos y logros, la partida a medias y los ejercicios del tutorial. Los ajustes se quedan, y los sudokus que ya has jugado siguen sin repetirse.</p><div class="btns"><button class="btn red" data-act="resetok">Sí, borrar el progreso</button><button class="btn alt" data-act="x">Cancelar</button></div>`);break;
+    case'resetok':Object.assign(S,{prog:{},best:{},cur:null,solved:0,learn:{},hist:[],started:{},tplay:{},daily:{},ach:{},streak:0,bestStreak:0,cleanRun:0,bestClean:0});save();close();toast('Progreso borrado');break;
     case'x':close();break;
     case'cont':close();if(c)c.nolimit=true;paused=false;save();render();break;
     case'pause':if(!c||c.won)break;paused=true;save();$('#game').classList.add('paused');
@@ -817,7 +1047,7 @@ document.addEventListener('keydown',e=>{
   const k=e.key;
   if(k>='1'&&k<='9'){input(+k);e.preventDefault()}
   else if(k==='Backspace'||k==='Delete'||k==='0'){erase();e.preventDefault()}
-  else if(k==='n'||k==='N'){notesMode=!notesMode;render()}
+  else if((k==='n'||k==='N')&&!(S.cur&&S.cur.mode==='nonotes')){notesMode=!notesMode;render()}
   else if((e.ctrlKey||e.metaKey)&&k==='z'){undo();e.preventDefault()}
   else if(k.startsWith('Arrow')){
     let r=sel<0?0:sel/9|0,c=sel<0?0:sel%9;
@@ -826,7 +1056,8 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-setInterval(()=>{const c=S.cur;if(view==='game'&&c&&!c.won&&!paused&&!document.hidden){c.time++;$('#gTime').textContent=fmt(c.time);if(c.time%5===0)save()}},1000);
+setInterval(()=>{const c=S.cur;if(view==='game'&&c&&!c.won&&!c.over&&!paused&&!document.hidden){c.time++;S.tplay[c.lvl]=(S.tplay[c.lvl]||0)+1;$('#gTime').textContent=clockTxt(c);
+  if(c.mode==='clock'&&c.time>=CLOCK[c.lvl])lose('time');else if(c.time%5===0)save()}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -843,10 +1074,12 @@ if(AppP){
     else if(view==='lesson')show('learn');
     else if(view==='learn')show('home');
     else if(view==='settings')leaveSettings();
+    else if(view==='retos'||view==='stats')show('home');
     else{save();AppP.exitApp()}
   });
   AppP.addListener('pause',save);
 }
+checkAch();save();
 applyTheme();
 show('home');
 // Deja preparado el primer tablero de cada nivel abierto
