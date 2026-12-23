@@ -134,6 +134,13 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
 .pad.notes button{background:none;box-shadow:inset 0 0 0 2px var(--thin)}
 .pad.notes b{font-size:18px;color:var(--mut)}
 .pad button:disabled{visibility:hidden}
+.hbox{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:10px 12px 12px}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hh b{font:700 16px Sora,sans-serif;color:var(--brand)}
+.hh .ib{width:36px;height:36px;background:none;box-shadow:none}
+#hText{margin:2px 0 10px;font-size:15px;line-height:1.4}
+.hb{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.hb .btn{min-height:46px}
 </style>
 <section id="game" class="scr" hidden>
   <div class="top">
@@ -144,6 +151,11 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
   </div>
   <div class="info"><span id="gErrBox">Errores <b id="gErr">0</b></span><span id="gTimeBox"><span id="gTimeL">Tiempo</span> <b id="gTime">0:00</b></span></div>
   <div id="board" class="board"></div>
+  <div class="hbox" id="hbox" hidden>
+    <div class="hh"><b id="hTitle"></b><button class="ib" data-act="hclose" aria-label="Cerrar pista"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p id="hText"></p>
+    <div class="hb"><button class="btn alt" data-act="hprev">Anterior</button><button class="btn" data-act="hnext" id="hNext">Siguiente</button></div>
+  </div>
   <div class="tools">
     <button class="tl" data-act="undo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>Deshacer</button>
     <button class="tl" data-act="erase"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H9L4 15a2 2 0 010-2.8L13.2 3a2 2 0 012.8 0l4 4a2 2 0 010 2.8L11 19"/><path d="M8 11l6 6"/></svg>Borrar</button>
@@ -311,6 +323,7 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
   <div class="panel"><svg id="chart" role="img" aria-label="Tiempo de cada partida resuelta"></svg></div>
   <p class="note" id="sChartNote"></p>
   <div id="sAvgBox"><h3>Tiempo medio por nivel</h3><div class="panel avg" id="sAvg"></div></div>
+  <div id="sTechBox"><h3>Técnicas que han hecho falta</h3><div class="panel avg" id="sTech"></div><p class="note">Cuántas veces ha hecho falta cada técnica en los sudokus que has resuelto, contadas como las aplicaría una persona: primero lo más fácil.</p></div>
   <h3>Últimas partidas</h3>
   <div class="panel" id="sRec"></div>
   <p class="note" id="sLegacy"></p>
@@ -346,7 +359,15 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
 
 <style>
 #modal{position:fixed;inset:0;background:rgb(5 8 16/.6);display:grid;place-items:center;padding:16px;z-index:10}
-.sheet{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);border-radius:20px;padding:24px 20px 20px;width:min(420px,100%);text-align:center}
+.sheet{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);border-radius:20px;padding:24px 20px 20px;width:min(420px,100%);text-align:center;max-height:calc(100dvh - 32px);overflow-y:auto}
+.sheet textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--card);border:1px solid var(--thin);border-radius:10px;padding:10px;resize:none;-webkit-user-select:text;user-select:text;word-break:break-all}
+.anal{text-align:left;margin:16px 0 4px;font-size:14px}
+.anal>b{display:block;margin-bottom:8px}
+.anal div{display:flex;flex-wrap:wrap;gap:6px}
+.anal span{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:5px 11px;font-size:13px}
+.anal span em{font-style:normal;color:var(--brand);font-weight:700}
+.dbtn{display:block;width:100%;border:0;background:none;color:var(--brand);font-weight:600;min-height:52px;text-align:left;padding:0 16px}
+.dbtn+.dbtn,.dbtn+.danger{border-top:1px solid var(--thin)}
 .sheet h3{font-size:30px;margin-bottom:8px}
 .sheet p{margin:6px 0 14px;color:var(--mut)}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
@@ -566,7 +587,35 @@ function TECHLIB(lib){
             {t:`Esas dos casillas quedan ocupadas por el ${ds[a]} y el ${ds[b]}, en el orden que sea. Ningún otro número puede ir en ellas.`,z:UN[u],pc:[p,q],x2:[p,q]}]},out)}}
       return out}
   };
-  return{F,cands}
+  // Resuelve como una persona y cuenta qué técnicas hacen falta
+  function elimStep(v,c){
+    const kill=(i,m)=>{if(!v[i]&&c[i]&m){c[i]&=~m;return true}return false};
+    for(let b=0;b<9;b++){const bu=b*3+2;for(let d=1;d<=9;d++){if(placed(v,bu,d))continue;const P=UN[bu].filter(i=>!v[i]&&c[i]&bit(d));if(P.length<2)continue;
+      for(const t of[0,1]){const k=t?C[P[0]]:R[P[0]];if(!P.every(i=>(t?C[i]:R[i])===k))continue;let ch=false;for(const i of UN[k*3+t])if(B[i]!==b&&kill(i,bit(d)))ch=true;if(ch)return'apuntado'}}}
+    for(let u=0;u<27;u++){if(u%3===2)continue;const t=u%3,k=u/3|0;for(let d=1;d<=9;d++){if(placed(v,u,d))continue;const P=UN[u].filter(i=>!v[i]&&c[i]&bit(d));if(P.length<2)continue;
+      const b=B[P[0]];if(!P.every(i=>B[i]===b))continue;let ch=false;for(const i of UN[b*3+2])if((t?C[i]!==k:R[i]!==k)&&kill(i,bit(d)))ch=true;if(ch)return'reclamo'}}
+    for(let u=0;u<27;u++){const em=UN[u].filter(i=>!v[i]);for(let a=0;a<em.length;a++){const m=c[em[a]];if(pop(m)!==2)continue;
+      for(let b=a+1;b<em.length;b++){if(c[em[b]]!==m)continue;let ch=false;for(const i of em)if(i!==em[a]&&i!==em[b]&&kill(i,m))ch=true;if(ch)return'pareja'}}}
+    for(let u=0;u<27;u++){const em=UN[u].filter(i=>!v[i]),P={};for(let d=1;d<=9;d++){if(placed(v,u,d))continue;const q=em.filter(i=>c[i]&bit(d));if(q.length===2)P[d]=q}
+      const ds=Object.keys(P).map(Number);for(let a=0;a<ds.length;a++)for(let b=a+1;b<ds.length;b++){const A=P[ds[a]],Bq=P[ds[b]];if(A[0]!==Bq[0]||A[1]!==Bq[1])continue;
+        const m=bit(ds[a])|bit(ds[b]);if((c[A[0]]|c[A[1]])&~m){c[A[0]]&=m;c[A[1]]&=m;return'oculta'}}}
+    return null
+  }
+  function trace(puz,sol){
+    const v=puz.slice(),c=cands(v),cnt={},add=k=>cnt[k]=(cnt[k]||0)+1;
+    const place=(i,d)=>{v[i]=d;c[i]=0;for(const q of PEERS[i])c[q]&=~bit(d)};
+    const hid=ts=>{for(let u=0;u<27;u++){if(!ts.includes(u%3))continue;for(let d=1;d<=9;d++){if(placed(v,u,d))continue;let at=-1,n=0;for(const i of UN[u])if(!v[i]&&c[i]&bit(d)){n++;at=i}if(n===1)return[at,d]}}return null};
+    for(let g=0;g<400&&v.includes(0);g++){
+      let r=hid([2]);if(r){place(r[0],r[1]);add('barrido');continue}
+      r=hid([0,1]);if(r){place(r[0],r[1]);add('linea');continue}
+      const ns=v.findIndex((x,i)=>!x&&pop(c[i])===1);if(ns>=0){place(ns,31-Math.clz32(c[ns]));add('unico');continue}
+      const e=elimStep(v,c);if(e){add(e);continue}
+      let bi=-1,bn=10;for(let i=0;i<81;i++)if(!v[i]&&pop(c[i])<bn){bn=pop(c[i]);bi=i}
+      place(bi,sol[bi]);add('avanzada')
+    }
+    return cnt
+  }
+  return{F,cands,trace}
 }
 
 /* ---------- App ---------- */
@@ -687,6 +736,9 @@ $('#pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>`<button data-act="num" data-d="$
 const padBtns=[...$('#pad').children];
 
 /* ---------- Partida ---------- */
+let HT=null;
+const TNAME=k=>k==='avanzada'?'Técnica avanzada':TK.find(t=>t.k===k).n;
+const TORD=['barrido','linea','unico','apuntado','reclamo','pareja','oculta','avanzada'];
 function eff(){const K=Object.assign({},S.cfg),m=S.cur&&S.cur.mode;
   if(m==='paper')Object.assign(K,{check:false,limit:false,area:false,same:false,dup:false,hide:false,autonotes:false});
   if(m==='sudden')K.check=true;
@@ -695,14 +747,19 @@ const maxErr=c=>{const K=eff();return c.mode==='sudden'?1:K.check&&K.limit&&!c.n
 const clockTxt=c=>c.mode==='clock'?fmt(Math.max(0,CLOCK[c.lvl]-c.time)):fmt(c.time);
 function render(){
   const c=S.cur,K=eff();if(!c)return;
+  const st=HT&&HT.ex.steps[HT.step],hz=st?{z:new Set(st.z||[]),x:new Set(st.x||[]),x2:new Set(st.x2||[]),pc:new Set(st.pc||[]),bk:new Set(st.bk||[]),tg:st.tg}:null;
   const sv=sel>=0?c.val[sel]:0,peer=new Set(sel>=0?PEERS[sel]:[]);
   for(let i=0;i<81;i++){
     const el=cells[i],v=c.val[i];let cls='cell';
     if(c.puz[i])cls+=' giv';else if(c.fix[i])cls+=' hint';else if(v)cls+=K.check&&v!==c.sol[i]?' bad':' usr';
-    if(K.dup&&v&&PEERS[i].some(p=>c.val[p]===v))cls+=' dup';
-    if(i===sel)cls+=' sel';else if(K.same&&sv&&v===sv)cls+=' same';else if(K.area&&peer.has(i))cls+=' peer';
+    let tgt=false;
+    if(hz){for(const key of['z','x','x2','pc','bk'])if(hz[key].has(i))cls+=' '+key;if(hz.tg&&i===HT.ex.target){cls+=' tg';tgt=true}}
+    else{
+      if(K.dup&&v&&PEERS[i].some(p=>c.val[p]===v))cls+=' dup';
+      if(i===sel)cls+=' sel';else if(K.same&&sv&&v===sv)cls+=' same';else if(K.area&&peer.has(i))cls+=' peer';
+    }
     el.className=cls;
-    el.innerHTML=v?v:(c.notes[i]?'<span class="nt">'+[1,2,3,4,5,6,7,8,9].map(d=>'<i>'+(c.notes[i]&(1<<d)?d:'')+'</i>').join('')+'</span>':'');
+    el.innerHTML=tgt?HT.ex.d:v?v:(c.notes[i]?'<span class="nt">'+[1,2,3,4,5,6,7,8,9].map(d=>'<i>'+(c.notes[i]&(1<<d)?d:'')+'</i>').join('')+'</span>':'');
   }
   const cnt=Array(10).fill(0);for(let i=0;i<81;i++)if(c.val[i]&&(!K.check||c.val[i]===c.sol[i]))cnt[c.val[i]]++;
   padBtns.forEach((b,k)=>{const left=Math.max(0,9-cnt[k+1]);b.disabled=K.hide&&left<=0;b.lastChild.textContent=left});
@@ -713,8 +770,11 @@ function render(){
   const mx=maxErr(c);$('#gErr').textContent=mx?c.err+'/'+mx:c.err;$('#gTime').textContent=clockTxt(c);$('#gTimeL').textContent=c.mode==='clock'?'Quedan':'Tiempo';
   $('#gErrBox').style.visibility=K.check?'':'hidden';$('#gTimeBox').style.visibility=K.timer||c.mode==='clock'?'':'hidden';
   $('#tNotes').classList.toggle('off',c.mode==='nonotes');
+  $('#hbox').hidden=!HT;document.querySelector('#game .tools').hidden=!!HT;$('#pad').hidden=!!HT;
+  if(HT){const last=HT.step===HT.ex.steps.length-1;$('#hTitle').textContent=`Pista · ${HT.tk.n}`;$('#hText').textContent=HT.ex.steps[HT.step].t;
+    $('#hNext').textContent=last?`Colocar el ${HT.ex.d}`:'Siguiente';document.querySelector('[data-act=hprev]').disabled=HT.step===0}
 }
-function show(v){view=v;for(const s of['home','game','learn','lesson','settings','retos','stats'])$('#'+s).hidden=v!==s;window.scrollTo(0,0);bars();
+function show(v){view=v;if(v!=='game')HT=null;for(const s of['home','game','learn','lesson','settings','retos','stats'])$('#'+s).hidden=v!==s;window.scrollTo(0,0);bars();
   if(v==='home')renderHome();else if(v==='game')render();else if(v==='learn')renderLearn();else if(v==='settings')renderSettings();else if(v==='retos')renderRetos();else if(v==='stats')renderStats()}
 const solvedAll=c=>c.val.every((v,k)=>v===c.sol[k]);
 
@@ -760,9 +820,12 @@ function undo(){
   c.val[h.i]=h.v;c.notes[h.i]=h.n;for(const[p,m]of h.pn)c.notes[p]=m;sel=h.i;save();render()
 }
 function hint(){
-  const c=S.cur;if(!c||c.won||c.over)return;
+  const c=S.cur;if(!c||c.won||c.over||HT)return;
   if(c.mode==='paper'){toast('En modo papel no hay pistas');return}
   if(!c.hints){toast('Ya no quedan pistas en este sudoku');return}
+  const vv=c.val.map((x,k)=>x&&x===c.sol[k]?x:0);
+  for(const t of TK){const r=TL.F[t.k](vv);if(r.length){const ex=r.find(e=>e.target===sel)||r[rand(r.length)];c.hints--;HT={ex,tk:t,step:0};notesMode=false;save();render();return}}
+  toast('Este paso necesita una técnica avanzada: te coloco un número');
   const ok=k=>!c.puz[k]&&!c.fix[k]&&c.val[k]!==c.sol[k];
   let i=sel;
   if(i<0||!ok(i)){
@@ -780,7 +843,8 @@ function win(){
   const c=S.cur;c.won=true;
   const before=S.prog[c.lvl]||0;S.prog[c.lvl]=before+1;S.solved=(S.solved||0)+1;
   const rec=!S.best[c.lvl]||c.time<S.best[c.lvl];if(rec)S.best[c.lvl]=c.time;
-  S.hist.push({d:Date.now(),l:c.lvl,s:c.time,e:c.err,h:(c.h0??3)-c.hints,n:c.un?1:0,m:c.mode||''});
+  let tr={};try{tr=TL.trace(c.puz,c.sol)}catch(e){}
+  S.hist.push({d:Date.now(),l:c.lvl,s:c.time,e:c.err,h:(c.h0??3)-c.hints,n:c.un?1:0,m:c.mode||'',t:tr});
   if(c.lost)S.streak=0;else{S.streak++;S.bestStreak=Math.max(S.bestStreak,S.streak)}
   if(!c.err&&!c.lost){S.cleanRun++;S.bestClean=Math.max(S.bestClean,S.cleanRun)}else S.cleanRun=0;
   if(c.mode==='daily'&&!S.daily[c.date])S.daily[c.date]=c.time;
@@ -792,12 +856,13 @@ function win(){
   else if(next&&p<NEED)prog=`<p>Te ${NEED-p===1?'falta 1':'faltan '+(NEED-p)} de ${LVN(c.lvl)} para abrir ${next.n}</p><div class="bar"><i style="width:${p/NEED*100}%"></i></div>`;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const ach=got.map(a=>`<div class="unl">Logro conseguido: ${a.n}</div>`).join('');
+  const ks=TORD.filter(k=>tr[k]),anal=ks.length?`<div class="anal"><b>Lo que pedía este sudoku</b><div>${ks.map(k=>`<span>${TNAME(k)} <em>×${tr[k]}</em></span>`).join('')}</div></div>`:'';
   const btns=c.mode==='daily'?`<button class="btn" data-act="retos">Ver retos</button>`
     :c.mode?`<button class="btn" data-act="next">Jugar otra vez</button><button class="btn alt" data-act="retos">Retos</button>`
     :next&&p===NEED?`<button class="btn" data-act="go" data-l="${next.k}">Probar ${next.n}</button><button class="btn alt" data-act="next">Otro de ${LVN(c.lvl)}</button>`:`<button class="btn" data-act="next">Siguiente sudoku</button>`;
   setTimeout(()=>modal(`<h3>¡Resuelto!</h3><p>${c.mode?MODES[c.mode].n+' · ':''}${LVN(c.lvl)}${c.mode?'':' · sudoku nº '+c.n}${rec?' · nuevo récord':''}</p>
     <div class="kv"><div><b>${fmt(c.time)}</b><span>tiempo</span></div><div><b>${c.err}</b><span>errores</span></div><div><b>${(c.h0??3)-c.hints}</b><span>pistas</span></div></div>
-    ${ach}${prog}<div class="btns">${btns}<button class="btn alt" data-act="home">Inicio</button></div>`),reduce?0:1300);
+    ${anal}${ach}${prog}<div class="btns">${btns}<button class="btn alt" data-act="home">Inicio</button></div>`),reduce?0:1300);
 }
 
 function lose(kind){
@@ -874,6 +939,10 @@ function renderStats(){
   $('#sTiles').innerHTML=tiles.map(([a,b,c])=>`<div class="tile"><span>${a}</span><b>${b}</b>${c?`<small>${c}</small>`:''}</div>`).join('');
   const n=Math.min(hs.length,60);$('#sChartNote').textContent=n?`${n===hs.length?'Todas tus':'Tus últimas '+n} partidas resueltas, de la más antigua a la más reciente.${all?' El color indica el nivel.':' La línea discontinua es tu media.'}`:'';
   $('#sAvgBox').hidden=!all;
+  {const tt={},wt=hs.filter(e=>e.t);for(const e of wt)for(const k in e.t)tt[k]=(tt[k]||0)+e.t[k];
+   const ks=TORD.filter(k=>tt[k]),mx=Math.max(1,...ks.map(k=>tt[k])),pg=k=>wt.filter(e=>e.t[k]).length;
+   $('#sTechBox').hidden=!ks.length;
+   $('#sTech').innerHTML=ks.map(k=>`<div class="avr"><span>${TNAME(k).replace('Único en fila o columna','En línea').replace('Bloqueo desde la ','Bloqueo ').replace('Técnica avanzada','Avanzada')}</span><div class="tr"><i style="width:${tt[k]/mx*100}%;background:var(--brand)"></i></div><small>${tt[k]} veces · en ${pg(k)} de ${wt.length} sudokus</small></div>`).join('')}
   if(all){const rows=LV.map(l=>{const w=S.hist.filter(e=>e.l===l.k);const bs=[...w.map(e=>e.s),S.best[l.k]].filter(Boolean);return{k:l.k,n:l.n,c:w.length,a:w.length?Math.round(w.reduce((x,e)=>x+e.s,0)/w.length):0,b:bs.length?Math.min(...bs):0}});
     const mxA=Math.max(1,...rows.map(r=>r.a));
     $('#sAvg').innerHTML=rows.map(r=>`<div class="avr"><span>${r.n}</span><div class="tr"><i style="width:${r.a/mxA*100}%;background:${lvc(r.k)}"></i></div><small>${r.c?`media <b>${fmt(r.a)}</b> · mejor ${fmt(r.b)} · ${r.c} partida${r.c>1?'s':''}`:'sin partidas todavía'}</small></div>`).join('')
@@ -927,7 +996,7 @@ function renderSettings(){
   h+='</div>';
   const t=S.theme||'auto';
   h+=`<h3>Tema</h3><div class="grp"><div class="seg">${[['auto','Automático'],['light','Claro'],['dark','Oscuro']].map(([k,n])=>`<button data-act="setTheme" data-t="${k}" class="${t===k?'on':''}" aria-pressed="${t===k}">${n}</button>`).join('')}</div></div>`;
-  h+=`<h3>Datos</h3><div class="grp"><button class="danger" data-act="reset">Borrar todo el progreso</button></div>`;
+  h+=`<h3>Datos</h3><div class="grp"><button class="dbtn" data-act="export">Hacer copia de seguridad</button><button class="dbtn" data-act="import">Restaurar una copia</button><button class="danger" data-act="reset">Borrar todo el progreso</button></div><p class="note">La copia es un código de texto. Guárdalo en Notas, Drive o mándatelo por WhatsApp: con él recuperas niveles, estadísticas, logros y ajustes aquí o en otro móvil.</p>`;
   $('#sets').innerHTML=h;
 }
 function leaveSettings(){const to=setFrom||'home';if(to==='game'){paused=false;$('#game').classList.remove('paused')}show(to)}
@@ -1002,7 +1071,7 @@ let tt;function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;c
 document.addEventListener('click',e=>{
   const cell=e.target.closest('.cell');
   if(cell){const i=+cell.dataset.i;
-    if(cell.closest('#board')&&view==='game'&&!paused){sel=i;render();return}
+    if(cell.closest('#board')&&view==='game'&&!paused){if(!HT){sel=i;render()}return}
     if(cell.closest('#tboard')&&view==='lesson'){tapT(i);return}}
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const c=S.cur;
@@ -1030,6 +1099,18 @@ document.addEventListener('click',e=>{
     case'reset':modal(`<h3>¿Borrar todo?</h3><p>Se borran los niveles desbloqueados, los récords, las estadísticas, los retos y logros, la partida a medias y los ejercicios del tutorial. Los ajustes se quedan, y los sudokus que ya has jugado siguen sin repetirse.</p><div class="btns"><button class="btn red" data-act="resetok">Sí, borrar el progreso</button><button class="btn alt" data-act="x">Cancelar</button></div>`);break;
     case'resetok':Object.assign(S,{prog:{},best:{},cur:null,solved:0,learn:{},hist:[],started:{},tplay:{},daily:{},ach:{},streak:0,bestStreak:0,cleanRun:0,bestClean:0});save();close();toast('Progreso borrado');break;
     case'x':close();break;
+    case'export':{let code='';try{code='SUDOKU1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}
+      modal(`<h3>Copia de seguridad</h3><p>Copia este código y guárdalo donde quieras. Ocupa ${Math.max(1,Math.round(code.length/1024))} KB.</p><textarea id="bk" readonly rows="5"></textarea><div class="btns"><button class="btn" data-act="copybk">Copiar código</button><button class="btn alt" data-act="x">Cerrar</button></div>`);$('#bk').value=code;break}
+    case'copybk':{const t=$('#bk');t.focus();t.select();const fb=()=>{let ok=false;try{ok=document.execCommand('copy')}catch(e){}toast(ok?'Código copiado':'Mantén pulsado el código para copiarlo a mano')};
+      try{navigator.clipboard.writeText(t.value).then(()=>toast('Código copiado'),fb)}catch(e){fb()}break}
+    case'import':modal(`<h3>Restaurar copia</h3><p>Pega el código de tu copia. Sustituirá todo el progreso que tengas ahora en esta app.</p><textarea id="bk" rows="5" placeholder="SUDOKU1:…"></textarea><p class="msg bad" id="bkmsg"></p><div class="btns"><button class="btn red" data-act="importok">Restaurar y sustituir</button><button class="btn alt" data-act="x">Cancelar</button></div>`);break;
+    case'importok':{const t=$('#bk').value.replace(/\s+/g,'');
+      try{if(!t.startsWith('SUDOKU1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(8)))));if(!o||typeof o!=='object'||!o.prog||!Array.isArray(o.seen))throw 0;
+        localStorage.setItem(KEY,JSON.stringify(o));S=o;location.reload()}
+      catch(e){$('#bkmsg').textContent='Ese código no es válido. Cópialo entero, empezando por SUDOKU1:'}break}
+    case'hnext':if(HT&&c){if(HT.step<HT.ex.steps.length-1){HT.step++;render()}else{const i=HT.ex.target,d=HT.ex.d;HT=null;c.val[i]=d;c.fix[i]=1;c.notes[i]=0;for(const p of PEERS[i])c.notes[p]&=~(1<<d);c.hist=[];sel=i;save();render();if(solvedAll(c))win()}}break;
+    case'hprev':if(HT&&HT.step>0){HT.step--;render()}break;
+    case'hclose':HT=null;render();break;
     case'cont':close();if(c)c.nolimit=true;paused=false;save();render();break;
     case'pause':if(!c||c.won)break;paused=true;save();$('#game').classList.add('paused');
       modal(`<h3>Pausa</h3><p>${LVN(c.lvl)} nº ${c.n} · ${fmt(c.time)}</p><div class="btns"><button class="btn" data-act="unpause">Seguir</button><button class="btn alt" data-act="settings">Ajustes</button><button class="btn alt" data-act="home">Inicio</button></div>`);break;
@@ -1043,7 +1124,7 @@ document.addEventListener('click',e=>{
 });
 
 document.addEventListener('keydown',e=>{
-  if(view!=='game'||paused||!$('#modal').hidden)return;
+  if(view!=='game'||paused||HT||!$('#modal').hidden)return;
   const k=e.key;
   if(k>='1'&&k<='9'){input(+k);e.preventDefault()}
   else if(k==='Backspace'||k==='Delete'||k==='0'){erase();e.preventDefault()}
