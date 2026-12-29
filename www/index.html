@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="fonts.css">
 <script>try{const t=(JSON.parse(localStorage.getItem('sudoku-sin-anuncios-v1')||'{}')||{}).theme;if(t)document.documentElement.classList.add('m-'+t)}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f17);--ink:light-dark(#12141c,#e6edf3);--mut:light-dark(#5b6075,#8b98a9);--brand:light-dark(#2a3ff5,#38bdf8);--band:light-dark(#2a3ff5,#0f1522);--bandmut:light-dark(#dfe3ff,#8b98a9);--sel:light-dark(#ffd23f,#22d3ee);--card:light-dark(#f1f3ff,#121826);--line:light-dark(transparent,#1f2a3a);--cell:light-dark(#fff,#0f1522);--thin:light-dark(#cfd3e6,#1c2635);--frame:light-dark(#12141c,#3b4c68);--peer:light-dark(#eef0ff,#17263b);--same:light-dark(#cdd4ff,#123b55);--bad:light-dark(#e5383b,#f87171);--badbg:light-dark(#ffe3e3,#3a1520);--ok:light-dark(#0f8a5f,#34d399);--z:light-dark(#dfe5ff,#132a3f);--xs:light-dark(#b9bfd8,#2f3d52);--x2:light-dark(#ff7a2f,#f59e0b);--onb:light-dark(#fff,#0b0f17);--lv-facil:light-dark(#16a34a,#34d399);--lv-medio:light-dark(#0284c7,#38bdf8);--lv-dificil:light-dark(#7c3aed,#a78bfa);--lv-experto:light-dark(#d97706,#fbbf24);--lv-maestro:light-dark(#e11d48,#fb7185)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f17);--ink:light-dark(#12141c,#e6edf3);--mut:light-dark(#5b6075,#8b98a9);--brand:light-dark(#2a3ff5,#38bdf8);--band:light-dark(#2a3ff5,#0f1522);--bandmut:light-dark(#dfe3ff,#8b98a9);--sel:light-dark(#ffd23f,#22d3ee);--card:light-dark(#f1f3ff,#121826);--line:light-dark(transparent,#1f2a3a);--cell:light-dark(#fff,#0f1522);--thin:light-dark(#cfd3e6,#1c2635);--frame:light-dark(#12141c,#3b4c68);--peer:light-dark(#eef0ff,#17263b);--same:light-dark(#cdd4ff,#123b55);--bad:light-dark(#e5383b,#f87171);--badbg:light-dark(#ffe3e3,#3a1520);--ok:light-dark(#0f8a5f,#34d399);--z:light-dark(#dfe5ff,#132a3f);--xs:light-dark(#b9bfd8,#2f3d52);--x2:light-dark(#ff7a2f,#f59e0b);--onb:light-dark(#fff,#0b0f17);--lv-facil:light-dark(#16a34a,#34d399);--lv-medio:light-dark(#0284c7,#38bdf8);--lv-dificil:light-dark(#7c3aed,#a78bfa);--lv-experto:light-dark(#d97706,#fbbf24);--lv-maestro:light-dark(#e11d48,#fb7185);--lv-principiante:light-dark(#0d9488,#2dd4bf);--lv-granmaestro:light-dark(#c026d3,#e879f9);--lv-leyenda:light-dark(#111827,#f1f5f9)}
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root.m-light{color-scheme:light}:root.m-dark{color-scheme:dark}
@@ -97,7 +97,10 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
 .ttl{flex:1;text-align:center}
 .ttl b{font:700 18px Sora,sans-serif;color:var(--brand);display:block}
 .ttl span{font-size:13px;color:var(--mut)}
-.info{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);padding:0 4px}
+.info{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);padding:0 4px}
+.info b{color:var(--ink)}
+.pbar{height:4px;border-radius:2px;background:var(--thin);overflow:hidden;margin:-4px 4px 0}
+.pbar i{display:block;height:100%;background:var(--brand);transition:width .3s}
 .info b{color:var(--ink);font-variant-numeric:tabular-nums}
 .board{--bw:min(calc(100vw - 20px),500px,calc(100dvh - 300px - var(--st) - var(--sb)));width:var(--bw);height:var(--bw);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;background:var(--frame);border:3px solid var(--frame);border-radius:10px;overflow:hidden;transition:filter .2s}
 #tboard{--bw:min(calc(100vw - 20px),500px)}
@@ -149,7 +152,8 @@ h1,h2,h3{font-family:Sora,sans-serif;line-height:1.05;margin:0}
     <button class="ib" data-act="settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
     <button class="ib" data-act="pause" aria-label="Pausa"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
   </div>
-  <div class="info"><span id="gErrBox">Errores <b id="gErr">0</b></span><span id="gTimeBox"><span id="gTimeL">Tiempo</span> <b id="gTime">0:00</b></span></div>
+  <div class="info"><span id="gErrBox">Errores <b id="gErr">0</b></span><span><b id="gPct">0 %</b> completo</span><span id="gTimeBox"><span id="gTimeL">Tiempo</span> <b id="gTime">0:00</b></span></div>
+  <div class="pbar" aria-hidden="true"><i id="gBar"></i></div>
   <div id="board" class="board"></div>
   <div class="hbox" id="hbox" hidden>
     <div class="hh"><b id="hTitle"></b><button class="ib" data-act="hclose" aria-label="Cerrar pista"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -463,20 +467,26 @@ function GENLIB(){
   }
 
   // [pistas mín, pistas máx, dificultades aceptadas]
-  const SPEC={facil:[38,42,[1]],medio:[30,34,[1]],dificil:[26,29,[2]],experto:[22,26,[2,3]],maestro:[0,28,[3]]};
-  function make(lvl){
-    const sp=SPEC[lvl],lo=sp[0],hi=sp[1],ok=sp[2];let best=null;
-    for(let t=0;t<80;t++){
+  // Cada nivel: pistas objetivo (0 = mínimo), simétrico o no, técnica más difícil permitida [mín,máx] y pasos avanzados [mín,máx]
+  // Técnicas: 0 barrido · 1 línea · 2 candidato único · 3-4 bloqueos · 5-6 parejas · 7 X-Wing · 8 Y-Wing · 9 Swordfish · 10 más allá
+  const SPEC={principiante:[46,50,1,[0,0],[0,0]],facil:[38,44,1,[0,1],[0,0]],medio:[30,34,1,[1,2],[0,0]],dificil:[0,0,0,[3,4],[0,0]],experto:[0,0,0,[5,6],[0,0]],
+    maestro:[0,0,0,[7,10],[1,2]],granmaestro:[0,0,0,[7,10],[3,4]],leyenda:[0,0,0,[7,10],[5,99]]};
+  function make(lvl,rate){
+    const[lo,hi,sym,H,A]=SPEC[lvl];let best=null,bf=1e9;const t0=Date.now();
+    for(let t=0;t<900;t++){
       const sol=search(new Array(81).fill(0),1,true).first;
-      const p=sol.slice(),target=lo+rnd(hi-lo+1);let clues=81;
-      for(const i of shuffle([...Array(41).keys()])){
+      const p=sol.slice(),target=lo?lo+rnd(hi-lo+1):0;let clues=81;
+      if(sym)for(const i of shuffle([...Array(41).keys()])){
         if(clues<=target)break;
         const j=80-i,a=p[i],b=p[j];p[i]=0;p[j]=0;
         if(search(p,2,false).count!==1){p[i]=a;p[j]=b}else clues-=i===j?1:2
       }
-      const g=grade(p),r={puz:p,sol,clues,grade:g,tries:t+1};
-      if(ok.includes(g)&&clues<=hi)return r;
-      if(!best||Math.abs(g-ok[0])<Math.abs(best.grade-ok[0]))best=r
+      else for(const i of shuffle([...Array(81).keys()])){const a=p[i];p[i]=0;if(search(p,2,false).count!==1)p[i]=a;else clues--}
+      const q=rate(p,sol),fit=Math.max(0,H[0]-q.hard,q.hard-H[1])*10+Math.max(0,A[0]-q.adv,q.adv-A[1]);
+      const r={puz:p,sol,clues,hard:q.hard,adv:q.adv,score:q.score,tries:t+1};
+      if(!fit)return r;
+      if(fit<bf){bf=fit;best=r}
+      if(Date.now()-t0>9000)break;
     }
     return best
   }
@@ -599,6 +609,19 @@ function TECHLIB(lib){
     for(let u=0;u<27;u++){const em=UN[u].filter(i=>!v[i]),P={};for(let d=1;d<=9;d++){if(placed(v,u,d))continue;const q=em.filter(i=>c[i]&bit(d));if(q.length===2)P[d]=q}
       const ds=Object.keys(P).map(Number);for(let a=0;a<ds.length;a++)for(let b=a+1;b<ds.length;b++){const A=P[ds[a]],Bq=P[ds[b]];if(A[0]!==Bq[0]||A[1]!==Bq[1])continue;
         const m=bit(ds[a])|bit(ds[b]);if((c[A[0]]|c[A[1]])&~m){c[A[0]]&=m;c[A[1]]&=m;return'oculta'}}}
+    const fish=n=>{for(const t of[0,1])for(let d=1;d<=9;d++){
+      const L=[];for(let k=0;k<9;k++){const P=UN[k*3+t].filter(i=>!v[i]&&c[i]&bit(d));if(P.length>=2&&P.length<=n)L.push([k,P.map(i=>t?R[i]:C[i])])}
+      const go=(st,pick)=>{
+        if(pick.length===n){const xs=[...new Set(pick.flatMap(q=>q[1]))];if(xs.length!==n)return false;const ks=pick.map(q=>q[0]);let ch=false;
+          for(const x of xs)for(const i of UN[x*3+(t?0:1)])if(!ks.includes(t?C[i]:R[i])&&kill(i,bit(d)))ch=true;return ch}
+        for(let j=st;j<L.length;j++){if(go(j+1,[...pick,L[j]]))return true}return false};
+      if(go(0,[]))return true}return false};
+    if(fish(2))return'xwing';
+    for(let p=0;p<81;p++){if(v[p]||pop(c[p])!==2)continue;const pm=c[p];
+      for(const q of PEERS[p]){if(v[q]||pop(c[q])!==2||pop(c[q]&pm)!==1)continue;const z=c[q]&~pm,need=(pm&~c[q])|z;
+        for(const r of PEERS[p]){if(r===q||v[r]||c[r]!==need)continue;let ch=false;
+          for(const i of PEERS[q])if(i!==p&&i!==r&&PEERS[r].includes(i)&&kill(i,z))ch=true;if(ch)return'ywing'}}}
+    if(fish(3))return'swordfish';
     return null
   }
   function trace(puz,sol){
@@ -615,17 +638,26 @@ function TECHLIB(lib){
     }
     return cnt
   }
-  return{F,cands,trace}
+  // Dificultad: técnica más difícil usada, pasos avanzados y puntuación
+  const TW={barrido:1,linea:2,unico:3,apuntado:8,reclamo:9,pareja:14,oculta:18,xwing:35,ywing:40,swordfish:50,avanzada:80};
+  const TI=Object.keys(TW);
+  function rate(puz,sol){const t=trace(puz,sol);let hard=0,adv=0,score=0;
+    for(const k in t){const ix=TI.indexOf(k);hard=Math.max(hard,ix);if(ix>=7)adv+=t[k];score+=TW[k]*t[k]}
+    return{hard,adv,score,t}}
+  return{F,cands,trace,rate}
 }
 
 /* ---------- App ---------- */
 const lib=GENLIB(),PEERS=lib.PEERS,TL=TECHLIB(lib),NEED=5,KEY='sudoku-sin-anuncios-v1';
 const LV=[
+  {k:'principiante',n:'Principiante',d:'Muchas pistas. Todo sale con barrido.'},
   {k:'facil',n:'Fácil',d:'Para calentar. Con lógica directa sale todo.'},
-  {k:'medio',n:'Medio',d:'Menos pistas. Hay que buscar el número escondido.'},
-  {k:'dificil',n:'Difícil',d:'Te tocará usar bloqueos y parejas.'},
-  {k:'experto',n:'Experto',d:'Muy pocas pistas. Hay que ver bloqueos encadenados.'},
-  {k:'maestro',n:'Maestro',d:'Tableros casi mínimos y sin atajos. Aquí se suda.'}
+  {k:'medio',n:'Medio',d:'Hay que buscar el número escondido en filas, columnas y casillas.'},
+  {k:'dificil',n:'Difícil',d:'Siempre necesita algún bloqueo de candidatos.'},
+  {k:'experto',n:'Experto',d:'Siempre necesita una pareja desnuda u oculta.'},
+  {k:'maestro',n:'Maestro',d:'Uno o dos pasos de técnica avanzada: X-Wing, Y-Wing o más.'},
+  {k:'granmaestro',n:'Gran maestro',d:'Tres o cuatro pasos de técnica avanzada.'},
+  {k:'leyenda',n:'Leyenda',d:'Cinco pasos avanzados o más. Para mirar sin notas, suerte.'}
 ];
 const TK=[
   {k:'barrido',n:'Barrido',en:'Cross-hatching · único oculto en caja',lv:'Desde Fácil',src:'medio',
@@ -665,7 +697,7 @@ for(const k of['streak','bestStreak','cleanRun','bestClean'])S[k]=S[k]||0;
 const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const LVI=k=>LV.findIndex(l=>l.k===k);
 const MODES={daily:{n:'Reto diario'},clock:{n:'Contrarreloj',d:'Resuélvelo antes de que se acabe el tiempo.'},sudden:{n:'Muerte súbita',d:'Un solo error y se acabó.'},nonotes:{n:'Sin lápiz',d:'Las notas están desactivadas. Todo de cabeza.'},paper:{n:'Modo papel',d:'Sin resaltados, sin pistas y sin avisos de error. Como en el periódico.'}};
-const CLOCK={facil:300,medio:600,dificil:900,experto:1500,maestro:2400};
+const CLOCK={principiante:240,facil:300,medio:600,dificil:900,experto:1500,maestro:2400,granmaestro:3000,leyenda:3600};
 const fmtL=t=>{const h=t/3600|0,m=(t/60|0)%60;return h?h+' h '+m+' min':m?m+' min':t+' s'};
 const seen=new Set(S.seen);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -673,7 +705,7 @@ const hash=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const
   h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
   return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
 const fmt=t=>{const h=t/3600|0,m=(t/60|0)%60,s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
-const unlocked=i=>i===0||(S.prog[LV[i-1].k]||0)>=NEED;
+const unlocked=i=>i<=1||(S.prog[LV[i-1].k]||0)>=NEED;
 const rand=n=>Math.random()*n|0;
 
 /* ---------- Tema ---------- */
@@ -687,13 +719,13 @@ function bars(){$('#sbar').classList.toggle('band',view==='home');if(CAP&&CAP.Sy
 /* Generación en segundo plano (Web Worker) para que el móvil no se congele */
 let worker=null,wid=0;const pend={};
 try{
-  worker=new Worker(URL.createObjectURL(new Blob(['const lib=('+GENLIB.toString()+')();onmessage=e=>postMessage({id:e.data.id,r:lib.make(e.data.lvl)})'],{type:'text/javascript'})));
+  worker=new Worker(URL.createObjectURL(new Blob(['const lib=('+GENLIB.toString()+')();const TL=('+TECHLIB.toString()+')(lib);onmessage=e=>postMessage({id:e.data.id,r:lib.make(e.data.lvl,TL.rate)})'],{type:'text/javascript'})));
   worker.onmessage=e=>{const f=pend[e.data.id];delete pend[e.data.id];if(f)f(e.data.r)};
   worker.onerror=()=>{worker=null;for(const k in pend){const f=pend[k];delete pend[k];f(null)}};
 }catch(e){worker=null}
 const gen=lvl=>new Promise(res=>{
-  if(!worker)return setTimeout(()=>res(lib.make(lvl)),30);
-  const id=++wid;pend[id]=r=>res(r||lib.make(lvl));worker.postMessage({id,lvl});
+  if(!worker)return setTimeout(()=>res(lib.make(lvl,TL.rate)),30);
+  const id=++wid;pend[id]=r=>res(r||lib.make(lvl,TL.rate));worker.postMessage({id,lvl});
 });
 const pre={};
 const prefetch=lvl=>{if(!pre[lvl])pre[lvl]=gen(lvl)};
@@ -710,7 +742,7 @@ async function fresh(lvl){
 /* ---------- Inicio ---------- */
 function renderHome(){
   const c=S.cur;
-  $('#resumeBox').innerHTML=c&&!c.won&&!c.over?`<button class="resume" data-act="resume"><div><b>Continuar partida</b><small>${c.mode?MODES[c.mode].n+' · ':''}${LVN(c.lvl)}${c.mode?'':' · nº '+c.n} · ${fmt(c.time)}</small></div><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b0f17"><path d="M8 5v14l11-7z"/></svg></button>`:'';
+  $('#resumeBox').innerHTML=c&&!c.won&&!c.over?`<button class="resume" data-act="resume"><div><b>Continuar partida</b><small>${c.mode?MODES[c.mode].n+' · ':''}${LVN(c.lvl)}${c.mode?'':' · nº '+c.n} · ${pctOf(c)} % · ${fmt(c.time)}</small></div><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b0f17"><path d="M8 5v14l11-7z"/></svg></button>`:'';
   $('#levels').innerHTML=LV.map((l,i)=>{
     const p=S.prog[l.k]||0,open=unlocked(i),b=S.best[l.k];
     const dots=Array.from({length:NEED},(_,k)=>`<i class="${k<p?(p>=NEED?'ok':'on'):''}"></i>`).join('');
@@ -721,7 +753,7 @@ function renderHome(){
   }).join('');
   $('#nvR').textContent=S.daily[today()]?'Diario hecho hoy':'Diario pendiente';$('#nvS').textContent=(S.solved||0)+' resueltos';
   const lvOpen=LV.filter((_,i)=>unlocked(i)).length;
-  $('#hstats').innerHTML=`<div><b>${S.solved||0}</b><span>resueltos</span></div><div><b>${S.seen.length}</b><span>tableros distintos</span></div><div><b>${lvOpen}/5</b><span>niveles abiertos</span></div>`;
+  $('#hstats').innerHTML=`<div><b>${S.solved||0}</b><span>resueltos</span></div><div><b>${S.seen.length}</b><span>tableros distintos</span></div><div><b>${lvOpen}/${LV.length}</b><span>niveles abiertos</span></div>`;
 }
 
 /* ---------- Tableros ---------- */
@@ -737,13 +769,15 @@ const padBtns=[...$('#pad').children];
 
 /* ---------- Partida ---------- */
 let HT=null;
-const TNAME=k=>k==='avanzada'?'Técnica avanzada':TK.find(t=>t.k===k).n;
-const TORD=['barrido','linea','unico','apuntado','reclamo','pareja','oculta','avanzada'];
+const XN={xwing:'X-Wing',ywing:'Y-Wing',swordfish:'Swordfish',avanzada:'Técnica avanzada'};
+const TNAME=k=>XN[k]||TK.find(t=>t.k===k).n;
+const TORD=['barrido','linea','unico','apuntado','reclamo','pareja','oculta','xwing','ywing','swordfish','avanzada'];
 function eff(){const K=Object.assign({},S.cfg),m=S.cur&&S.cur.mode;
   if(m==='paper')Object.assign(K,{check:false,limit:false,area:false,same:false,dup:false,hide:false,autonotes:false});
   if(m==='sudden')K.check=true;
   return K}
 const maxErr=c=>{const K=eff();return c.mode==='sudden'?1:K.check&&K.limit&&!c.nolimit?3:0};
+const pctOf=c=>{const K=eff();let n=0;for(let i=0;i<81;i++)if(c.puz[i]||(c.val[i]&&(!K.check||c.val[i]===c.sol[i])))n++;return Math.round(n/81*100)};
 const clockTxt=c=>c.mode==='clock'?fmt(Math.max(0,CLOCK[c.lvl]-c.time)):fmt(c.time);
 function render(){
   const c=S.cur,K=eff();if(!c)return;
@@ -770,6 +804,7 @@ function render(){
   const mx=maxErr(c);$('#gErr').textContent=mx?c.err+'/'+mx:c.err;$('#gTime').textContent=clockTxt(c);$('#gTimeL').textContent=c.mode==='clock'?'Quedan':'Tiempo';
   $('#gErrBox').style.visibility=K.check?'':'hidden';$('#gTimeBox').style.visibility=K.timer||c.mode==='clock'?'':'hidden';
   $('#tNotes').classList.toggle('off',c.mode==='nonotes');
+  {const pc=pctOf(c);$('#gPct').textContent=pc+' %';$('#gBar').style.width=pc+'%'}
   $('#hbox').hidden=!HT;document.querySelector('#game .tools').hidden=!!HT;$('#pad').hidden=!!HT;
   if(HT){const last=HT.step===HT.ex.steps.length-1;$('#hTitle').textContent=`Pista · ${HT.tk.n}`;$('#hText').textContent=HT.ex.steps[HT.step].t;
     $('#hNext').textContent=last?`Colocar el ${HT.ex.d}`:'Siguiente';document.querySelector('[data-act=hprev]').disabled=HT.step===0}
@@ -874,23 +909,25 @@ function lose(kind){
 }
 
 /* ---------- Retos ---------- */
-const DROT=['maestro','facil','medio','dificil','medio','dificil','experto'];
+const DROT=['granmaestro','facil','medio','dificil','experto','dificil','maestro'];
 function dailyLevel(){const want=LVI(DROT[new Date().getDay()]);let hi=0;LV.forEach((_,i)=>{if(unlocked(i))hi=i});return LV[Math.min(want,hi)].k}
 function dailyStreak(){let n=0;const d=new Date();if(!S.daily[today(d)])d.setDate(d.getDate()-1);while(S.daily[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function bestDaily(){let b=0,run=0,prev=null;for(const k of Object.keys(S.daily).sort()){const t=new Date(k+'T12:00:00');run=prev&&Math.round((t-prev)/864e5)===1?run+1:1;b=Math.max(b,run);prev=t}return b}
 const H=()=>S.hist,once=f=>()=>[H().some(f)?1:0,1];
-const TGT={facil:240,medio:420,dificil:720,experto:1200,maestro:1800};
+const TGT={principiante:150,facil:240,medio:420,dificil:720,experto:1200,maestro:1800,granmaestro:2400,leyenda:3000};
 const ACH=[
   {g:'Volumen',id:'v10',n:'Diez de diez',d:'Resuelve 10 sudokus.',p:()=>[S.solved||0,10]},
   {g:'Volumen',id:'v50',n:'Medio centenar',d:'Resuelve 50 sudokus.',p:()=>[S.solved||0,50]},
   {g:'Volumen',id:'v100',n:'Centurión',d:'Resuelve 100 sudokus.',p:()=>[S.solved||0,100]},
-  {g:'Volumen',id:'all5',n:'De todo un poco',d:'Resuelve al menos uno de cada nivel.',p:()=>[LV.filter(l=>S.prog[l.k]).length,5]},
+  {g:'Volumen',id:'all5',n:'De todo un poco',d:'Resuelve al menos uno de cada nivel.',p:()=>[LV.filter(l=>S.prog[l.k]).length,LV.length]},
+  {g:'Volumen',id:'ley',n:'Leyenda viva',d:'Resuelve un sudoku Leyenda.',p:once(e=>e.l==='leyenda')},
   ...LV.map(l=>({g:'Velocidad',id:'t_'+l.k,n:l.n+' exprés',d:`Resuelve un ${l.n} en menos de ${fmt(TGT[l.k])}.`,p:()=>[S.best[l.k]&&S.best[l.k]<TGT[l.k]?1:0,1],x:()=>S.best[l.k]?'tu mejor: '+fmt(S.best[l.k]):''})),
   {g:'Precisión',id:'p1',n:'Limpio',d:'Resuelve un sudoku sin ningún error.',p:once(e=>!e.e)},
   {g:'Precisión',id:'p5',n:'Cirujano',d:'Encadena 5 sudokus seguidos sin errores.',p:()=>[S.bestClean,5]},
   {g:'Precisión',id:'pm',n:'Maestro impecable',d:'Resuelve un Maestro sin errores.',p:once(e=>e.l==='maestro'&&!e.e)},
-  {g:'Sin ayudas',id:'n1',n:'Sin lápiz',d:'Resuelve un Difícil o superior sin usar notas.',p:once(e=>LVI(e.l)>=2&&!e.n)},
+  {g:'Sin ayudas',id:'n1',n:'Sin lápiz',d:'Resuelve un Difícil o superior sin usar notas.',p:once(e=>LVI(e.l)>=LVI('dificil')&&!e.n)},
   {g:'Sin ayudas',id:'n2',n:'A pelo',d:'Resuelve un Maestro sin notas ni pistas.',p:once(e=>e.l==='maestro'&&!e.n&&!e.h)},
+  {g:'Sin ayudas',id:'n3',n:'Leyenda a pelo',d:'Resuelve un Leyenda sin notas ni pistas.',p:once(e=>e.l==='leyenda'&&!e.n&&!e.h)},
   {g:'Sin ayudas',id:'h10',n:'Autosuficiente',d:'Resuelve 10 sudokus sin pedir pistas.',p:()=>[H().filter(e=>!e.h).length,10]},
   {g:'Constancia',id:'s5',n:'En racha',d:'Gana 5 seguidos sin abandonar ni perder.',p:()=>[S.bestStreak,5]},
   {g:'Constancia',id:'s15',n:'Imparable',d:'Gana 15 seguidos.',p:()=>[S.bestStreak,15]},
@@ -1113,7 +1150,7 @@ document.addEventListener('click',e=>{
     case'hclose':HT=null;render();break;
     case'cont':close();if(c)c.nolimit=true;paused=false;save();render();break;
     case'pause':if(!c||c.won)break;paused=true;save();$('#game').classList.add('paused');
-      modal(`<h3>Pausa</h3><p>${LVN(c.lvl)} nº ${c.n} · ${fmt(c.time)}</p><div class="btns"><button class="btn" data-act="unpause">Seguir</button><button class="btn alt" data-act="settings">Ajustes</button><button class="btn alt" data-act="home">Inicio</button></div>`);break;
+      modal(`<h3>Pausa</h3><p>${LVN(c.lvl)} nº ${c.n} · ${pctOf(c)} % completo · ${fmt(c.time)}</p><div class="btns"><button class="btn" data-act="unpause">Seguir</button><button class="btn alt" data-act="settings">Ajustes</button><button class="btn alt" data-act="home">Inicio</button></div>`);break;
     case'unpause':close();paused=false;$('#game').classList.remove('paused');break;
     case'learn':close();T.k=null;show('learn');break;
     case'lesson':openLesson(b.dataset.k);break;
@@ -1164,7 +1201,7 @@ checkAch();save();
 applyTheme();
 show('home');
 // Deja preparado el primer tablero de cada nivel abierto
-LV.forEach((l,i)=>{if(unlocked(i))prefetch(l.k)});
+{let hi=0;LV.forEach((_,i)=>{if(unlocked(i))hi=i});prefetch(LV[hi].k)}
 }
 </script>
 </body>
